@@ -1341,154 +1341,212 @@
   }
 
   /* ================= LOGIN SCREEN ================= */
+  /* ================= iOS-STYLE LOGIN SCREEN ================= */
   .login-overlay {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px 16px;
-    background: radial-gradient(circle at top right, #223359 0%, #14213d 52%, #0b1326 100%);
+    padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 14% 10%, rgba(180, 123, 24, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 86% 88%, rgba(20, 33, 61, 0.14) 0%, transparent 46%),
+      linear-gradient(160deg, #eae6dc 0%, #e1dcd0 56%, #d9d3c5 100%);
     direction: rtl;
     text-align: right;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Cairo", sans-serif;
   }
   .login-card {
     width: 100%;
-    max-width: 800px;
-    background: #fcfbf7;
-    border-radius: 22px;
-    padding: 34px 36px 24px;
-    border: 1.5px solid rgba(180, 123, 24, 0.55);
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+    max-width: 416px;
+    color-scheme: light;
+    background: rgba(247, 244, 237, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 30px;
+    padding: 28px 22px 20px;
+    border: 1px solid rgba(20, 33, 61, 0.10);
+    box-shadow:
+      0 24px 55px rgba(20, 33, 61, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
   .login-top {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 18px;
-    padding-bottom: 20px;
-    border-bottom: 1.5px solid #e2ddd0;
-    margin-bottom: 24px;
+    text-align: center;
+    gap: 10px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(20, 33, 61, 0.08);
   }
   .login-emblem {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #14213d, #223359);
-    border: 2px solid #b47b18;
+    width: 64px;
+    height: 64px;
+    padding: 7px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #14213d 0%, #223359 100%);
+    border: 1.5px solid rgba(212, 160, 56, 0.65);
     color: #f6d365;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
     flex-shrink: 0;
-    box-shadow: 0 8px 20px rgba(20, 33, 61, 0.25);
+    box-shadow: 0 10px 24px rgba(20, 33, 61, 0.22);
   }
   .login-tag {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: #8c5d0c;
-    background: #efe3c2;
-    border: 1px solid rgba(180, 123, 24, 0.4);
-    padding: 3px 12px;
-    border-radius: 999px;
-    margin-bottom: 6px;
+    display: none;
   }
   .login-top h1 {
-    font-size: 1.52rem;
+    font-size: 1.28rem;
     font-weight: 800;
     color: #14213d;
-    line-height: 1.25;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
     margin: 0;
   }
   .login-top p {
-    font-size: 0.9rem;
-    color: #4b5563;
-    margin-top: 4px;
+    font-size: 0.84rem;
+    color: #5b6472;
+    margin: 2px 0 0;
     font-weight: 600;
   }
   .login-section-label {
     display: block;
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: #14213d;
-    margin-bottom: 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #5b6472;
+    margin: 0 4px 8px;
   }
   .login-dept-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 22px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
   }
   .login-dept-card {
-    border: 2px solid #d6d0c2;
-    background: #f5f2eb;
-    border-radius: 15px;
-    padding: 15px 10px;
+    border: 1px solid rgba(20, 33, 61, 0.10);
+    background: rgba(239, 235, 226, 0.88);
+    border-radius: 16px;
+    padding: 12px 10px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
+    -webkit-tap-highlight-color: transparent;
   }
   .login-dept-card:hover {
-    border-color: #b47b18;
-    background: #f9f5ea;
-    transform: translateY(-2px);
+    border-color: rgba(180, 123, 24, 0.55);
+    background: rgba(242, 236, 221, 0.96);
+  }
+  .login-dept-card:active {
+    transform: scale(0.97);
   }
   .login-dept-card.active {
-    background: linear-gradient(135deg, #14213d, #223359);
-    border-color: #b47b18;
+    background: linear-gradient(145deg, #14213d 0%, #1f3157 100%);
+    border-color: rgba(180, 123, 24, 0.72);
     color: #ffffff;
-    box-shadow: 0 10px 24px rgba(20, 33, 61, 0.24);
+    box-shadow: 0 8px 18px rgba(20, 33, 61, 0.22);
   }
-  .login-dept-icon { font-size: 1.8rem; line-height: 1; }
-  .login-dept-title { font-size: 0.96rem; font-weight: 800; color: #14213d; }
-  .login-dept-card.active .login-dept-title { color: #fde68a; }
-  .login-dept-sub { font-size: 0.77rem; font-weight: 700; color: #64748b; }
-  .login-dept-card.active .login-dept-sub { color: #cbd5e1; }
-
-  .login-fields-row {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 16px;
-    margin-bottom: 18px;
+  .login-dept-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 33, 61, 0.08);
+    color: #14213d;
+    margin-bottom: 2px;
+  }
+  .login-dept-card.active .login-dept-icon {
+    background: rgba(243, 201, 107, 0.18);
+    color: #f5d380;
+  }
+  .login-dept-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #14213d;
+    line-height: 1.25;
+  }
+  .login-dept-card.active .login-dept-title {
+    color: #f9f6ee;
+  }
+  .login-dept-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #64748b;
     direction: ltr;
+  }
+  .login-dept-card.active .login-dept-sub {
+    color: #f5d380;
+  }
+
+  /* iOS Inset Grouped Inputs (LTR English) */
+  .login-fields-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 14px;
+    background: #f2efe7;
+    border: 1px solid rgba(20, 33, 61, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    direction: ltr;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .login-fields-row:focus-within {
+    border-color: #b47b18;
+    box-shadow: 0 0 0 3px rgba(180, 123, 24, 0.15);
   }
   .login-field {
     direction: ltr;
     text-align: left;
+    padding: 9px 14px 8px;
+  }
+  .login-field + .login-field {
+    border-top: 1px solid rgba(20, 33, 61, 0.09);
   }
   .login-field label {
     display: block;
-    font-size: 0.82rem;
-    font-weight: 800;
+    font-size: 0.68rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #14213d;
-    margin-bottom: 7px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin-bottom: 3px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Arial, sans-serif;
   }
   .login-control {
     width: 100%;
-    height: 46px;
-    padding: 0 14px;
-    border-radius: 11px;
-    border: 1.5px solid #cfc9bc;
-    background: #ffffff;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background: transparent;
     color: #14213d;
-    font-size: 0.95rem;
-    font-weight: 700;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 600;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Arial, sans-serif;
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
     direction: ltr;
     text-align: left;
   }
   .login-control:focus {
-    border-color: #b47b18;
-    box-shadow: 0 0 0 3px rgba(180, 123, 24, 0.16);
+    box-shadow: none;
+  }
+  select.login-control {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 26px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    background-size: 16px 16px;
   }
   .login-pass-wrap {
     position: relative;
@@ -1497,69 +1555,122 @@
     direction: ltr;
   }
   .login-pass-wrap .login-control {
-    padding-right: 46px;
-    letter-spacing: 0.14em;
-    font-size: 1.05rem;
+    padding-right: 38px;
+    letter-spacing: 0.12em;
+  }
+  .login-pass-wrap .login-control::placeholder {
+    letter-spacing: 0;
+    color: #94a3b8;
+    font-weight: 500;
   }
   .login-eye-btn {
     position: absolute;
-    right: 10px;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: none;
     border: none;
+    color: #64748b;
     cursor: pointer;
-    font-size: 1.15rem;
-    padding: 4px 6px;
-    line-height: 1;
+    padding: 0;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .login-eye-btn:hover {
+    color: #14213d;
+    background: rgba(20, 33, 61, 0.06);
+  }
+  .login-eye-btn:active {
+    background: rgba(20, 33, 61, 0.12);
   }
   .login-error-msg {
     display: none;
-    background: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 0.88rem;
+    background: rgba(220, 38, 38, 0.09);
+    color: #991b1b;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    border-radius: 13px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
     font-weight: 700;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     direction: rtl;
     text-align: right;
   }
   .login-submit-btn {
     width: 100%;
     height: 50px;
-    border-radius: 12px;
-    border: 1.5px solid #b47b18;
-    background: linear-gradient(135deg, #14213d, #223359);
-    color: #fde68a;
-    font-size: 1.04rem;
+    border-radius: 15px;
+    border: 1px solid rgba(180, 123, 24, 0.45);
+    background: linear-gradient(145deg, #14213d 0%, #223359 100%);
+    color: #f5d380;
+    font-size: 0.98rem;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.18s ease;
-    box-shadow: 0 8px 22px rgba(20, 33, 61, 0.22);
+    transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    box-shadow: 0 10px 22px rgba(20, 33, 61, 0.22);
   }
   .login-submit-btn:hover {
-    background: linear-gradient(135deg, #1d2f56, #2c4375);
+    background: linear-gradient(145deg, #1d2f56 0%, #2c4375 100%);
     color: #ffffff;
-    transform: translateY(-1px);
+  }
+  .login-submit-btn:active {
+    transform: scale(0.98);
+    opacity: 0.94;
   }
   .login-footer-bar {
-    margin-top: 20px;
-    padding-top: 13px;
-    border-top: 1px solid #e2ddd0;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(20, 33, 61, 0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 8px;
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: #64748b;
   }
-  .login-credit {
-    font-size: 0.74rem;
+  .login-ios-details {
+    width: 100%;
+    border-radius: 12px;
+    background: rgba(20, 33, 61, 0.045);
+    border: 1px solid rgba(20, 33, 61, 0.06);
+    overflow: hidden;
+  }
+  .login-ios-details summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 0.75rem;
     font-weight: 700;
+    color: #14213d;
+    text-align: center;
+    user-select: none;
+  }
+  .login-ios-details summary::-webkit-details-marker {
+    display: none;
+  }
+  .login-ios-details[open] summary {
+    border-bottom: 1px solid rgba(20, 33, 61, 0.08);
+  }
+  .login-ios-details .ios-tip-box {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.74rem;
+    padding: 9px 12px;
     color: #475569;
+    text-align: right;
+  }
+  .login-credit {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
     letter-spacing: 0.02em;
   }
   .btn-logout {
@@ -1571,10 +1682,12 @@
     background: #fecaca;
     border-color: #dc2626;
   }
-  @media (max-width: 760px) {
-    .login-dept-grid { grid-template-columns: repeat(2, 1fr); }
-    .login-fields-row { grid-template-columns: 1fr; }
-    .login-card { padding: 24px 20px 18px; }
+  @media (max-width: 480px) {
+    .login-card {
+      max-width: 100%;
+      padding: 24px 18px 18px;
+      border-radius: 26px;
+    }
   }
 
   /* ================= iPHONE & MOBILE APP ENHANCEMENTS ================= */
@@ -2437,8 +2550,9 @@
   .voucher-add-hint.visible { display: block; }
 
   .lightbox-img-wrap {
+    position: relative;
     background: #f5f2eb;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     border-radius: 12px;
     padding: 10px;
     display: flex;
@@ -2446,6 +2560,11 @@
     justify-content: center;
     max-height: 68vh;
     overflow: hidden;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .lightbox-img-wrap.dropzone-active {
+    border: 2px dashed #059669;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.20);
   }
   .lightbox-img-wrap img {
     max-width: 100%;
@@ -2453,6 +2572,7 @@
     border-radius: 8px;
     object-fit: contain;
     display: block;
+    pointer-events: none;
   }
   .pdf-iframe-frame {
     width: 100%;
@@ -2490,6 +2610,171 @@
     #toastContainer { left: 12px; right: 12px; bottom: 82px; max-width: none; }
   }
 
+  /* ================= BUILT-IN SVG THUMBS, DRAG & DROP & REAL-IMAGE DOT ================= */
+  .item-media-box {
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .item-media-box:hover {
+    border-color: var(--gold);
+    background: #f5efe0;
+  }
+  .item-media-box.dropzone-active,
+  .lightbox-drop-zone.dropzone-active {
+    border: 2.5px dashed #059669 !important;
+    background: #ecfdf5 !important;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18) !important;
+  }
+  .img-drop-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: rgba(236, 253, 245, 0.94);
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.9rem;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: none;
+    border: 2px dashed #059669;
+  }
+  .dropzone-active > .img-drop-overlay {
+    display: flex;
+  }
+
+  .item-thumb-slot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1.5px solid var(--border-gold);
+    background: #e9e4d7;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: zoom-in;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .item-thumb-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+  .item-thumb-slot img.is-loading {
+    opacity: 0.72;
+  }
+  .item-thumb-slot.pic-slot {
+    width: 62px;
+    height: 62px;
+    border-radius: 11px;
+    box-shadow: 0 2px 6px rgba(20, 33, 61, 0.10);
+  }
+  .item-thumb-slot.tbl-slot {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+  }
+  .item-thumb-slot.instant-slot {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+  }
+  .item-thumb-slot.no-img {
+    border-style: dashed;
+    border-color: var(--border);
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    background: var(--bg-elevated);
+  }
+  .item-thumb-slot:hover {
+    border-color: var(--gold);
+    box-shadow: 0 3px 10px rgba(180, 123, 24, 0.24);
+  }
+  .item-thumb-slot.thumb-drop-over {
+    border: 2.5px solid #059669 !important;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.28) !important;
+    transform: scale(1.14) !important;
+    z-index: 10;
+  }
+  .pro-item-card.item-drop-over,
+  .instant-item-card.item-drop-over {
+    outline: 2.5px dashed #059669 !important;
+    outline-offset: -2px;
+    background: #ecfdf5 !important;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.22) !important;
+  }
+  tr.item-drop-over > td {
+    background: #ecfdf5 !important;
+    border-top-color: #059669 !important;
+    border-bottom-color: #059669 !important;
+  }
+  tr.item-drop-over .item-thumb-slot {
+    border: 2px dashed #059669 !important;
+  }
+  .thumb-real-dot {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #16a34a;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  .img-drop-tip-bar {
+    background: linear-gradient(135deg, #fdf8e8, #f2e8cc);
+    border: 1px solid var(--border-gold);
+    color: var(--navy);
+    border-radius: 10px;
+    padding: 8px 13px;
+    margin-bottom: 12px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lightbox-drop-zone {
+    position: relative;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: 1.5px dashed var(--border-gold);
+    border-radius: 11px;
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .lightbox-drop-zone:hover {
+    border-color: var(--gold);
+    background: #f5efe0;
+  }
+  .app-toast.warn {
+    background: #92400e;
+    color: #fef3c7;
+    border-color: #fbbf24;
+  }
+  @media print {
+    #toastContainer, .img-drop-tip-bar { display: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -2498,43 +2783,56 @@
 <div id="loginScreen" class="login-overlay" dir="rtl" lang="ar" style="display:flex;">
   <div class="login-card">
     <div class="login-top">
-      <div class="login-emblem" style="padding:5px;"><svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="4" y="4" width="56" height="56" rx="13" stroke="#d4a038" stroke-width="2.2" stroke-opacity="0.85"/>
-  <path d="M32 14L49 23.5V26.2L32 16.7L15 26.2V23.5L32 14Z" fill="#f3c96b"/>
-  <polygon points="32,19.5 34.2,21.7 32,23.9 29.8,21.7" fill="#d4a038"/>
-  <rect x="18" y="28" width="6.5" height="16.5" rx="1.5" fill="#d4a038"/>
-  <rect x="28.75" y="28" width="6.5" height="16.5" rx="1.5" fill="#f5d380"/>
-  <rect x="39.5" y="28" width="6.5" height="16.5" rx="1.5" fill="#d4a038"/>
-  <rect x="15.5" y="46.5" width="33" height="2.4" rx="1.2" fill="#f3c96b"/>
-  <rect x="13" y="50.2" width="38" height="2" rx="1" fill="#b47b18"/>
-</svg></div>
+      <div class="login-emblem">
+        <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="13" stroke="#d4a038" stroke-width="2.2" stroke-opacity="0.85"/>
+          <path d="M32 14L49 23.5V26.2L32 16.7L15 26.2V23.5L32 14Z" fill="#f3c96b"/>
+          <polygon points="32,19.5 34.2,21.7 32,23.9 29.8,21.7" fill="#d4a038"/>
+          <rect x="18" y="28" width="6.5" height="16.5" rx="1.5" fill="#d4a038"/>
+          <rect x="28.75" y="28" width="6.5" height="16.5" rx="1.5" fill="#f5d380"/>
+          <rect x="39.5" y="28" width="6.5" height="16.5" rx="1.5" fill="#d4a038"/>
+          <rect x="15.5" y="46.5" width="33" height="2.4" rx="1.2" fill="#f3c96b"/>
+          <rect x="13" y="50.2" width="38" height="2" rx="1" fill="#b47b18"/>
+        </svg>
+      </div>
       <div>
         <span class="login-tag" id="loginProjectTag">مخازن مشروع بدور بغداد</span>
         <h1>مخازن مشروع بدور بغداد</h1>
-        <p>اختر القسم وأدخل بيانات الدخول</p>
+        <p>اختر القسم وأدخل كلمة المرور</p>
       </div>
     </div>
 
     <div>
-      <span class="login-section-label">1. اختر القسم</span>
+      <span class="login-section-label">القسم</span>
       <div class="login-dept-grid" id="loginDeptGrid">
         <button type="button" class="login-dept-card active" data-dept="elec" onclick="selectLoginDept('elec')">
-          <span class="login-dept-icon">⚡</span>
+          <span class="login-dept-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
           <span class="login-dept-title">قسم الكهرباء</span>
           <span class="login-dept-sub" id="loginCardSub_elec">Mustafa Hussein</span>
         </button>
+
         <button type="button" class="login-dept-card" data-dept="mech" onclick="selectLoginDept('mech')">
-          <span class="login-dept-icon">⚙️</span>
+          <span class="login-dept-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
           <span class="login-dept-title">قسم الميكانيك</span>
           <span class="login-dept-sub" id="loginCardSub_mech">Karar Falah</span>
         </button>
+
         <button type="button" class="login-dept-card" data-dept="civil" onclick="selectLoginDept('civil')">
-          <span class="login-dept-icon">🏗️</span>
+          <span class="login-dept-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg>
+          </span>
           <span class="login-dept-title">قسم المدني</span>
           <span class="login-dept-sub" id="loginCardSub_civil">Ali Kazem</span>
         </button>
+
         <button type="button" class="login-dept-card" data-dept="ALL" onclick="selectLoginDept('ALL')">
-          <span class="login-dept-icon">🏢</span>
+          <span class="login-dept-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
           <span class="login-dept-title">الإدارة العامة</span>
           <span class="login-dept-sub" id="loginCardSub_admin">جميع الأقسام</span>
         </button>
@@ -2560,11 +2858,13 @@
               id="loginPasswordInput"
               class="login-control"
               dir="ltr"
-              placeholder="Enter Password..."
+              placeholder="Enter Password"
               autocomplete="off"
               oninput="hideLoginError()"
             />
-            <button type="button" class="login-eye-btn" onclick="toggleLoginPassVisibility()" title="Show / Hide Password">👁️</button>
+            <button type="button" id="loginEyeBtn" class="login-eye-btn" onclick="toggleLoginPassVisibility()" title="Show / Hide Password" aria-label="Show or Hide Password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -2572,17 +2872,24 @@
       <div id="loginErrorBox" class="login-error-msg"></div>
 
       <button type="submit" id="loginSubmitBtn" class="login-submit-btn">
-        تسجيل الدخول إلى النظام ⬅️
+        تسجيل الدخول
       </button>
     </form>
 
     <div class="login-footer-bar">
-      <span class="conn-badge checking" id="loginConnStatus" onclick="pullStateFromCloud()" title="حالة الاتصال بقاعدة البيانات السحابية (اضغط للتحديث)"><span class="conn-dot"></span><span class="conn-text">جاري التحقق من الاتصال...</span></span>
-      <span>🔒 دخول محمي بصلاحيات الأقسام • مخازن مشروع بدور بغداد</span>
+      <span class="conn-badge checking" id="loginConnStatus" onclick="pullStateFromCloud()" title="حالة الاتصال بقاعدة البيانات السحابية (اضغط للتحديث)">
+        <span class="conn-dot"></span>
+        <span class="conn-text">جاري التحقق من الاتصال...</span>
+      </span>
+
+      <details class="login-ios-details">
+        <summary>طريقة تثبيت التطبيق على شاشة الآيفون ⌄</summary>
+        <div class="ios-tip-box">
+          افتح الملف في متصفح <strong>Safari</strong>، ثم اضغط <strong>مشاركة (Share)</strong> ← <strong>إضافة إلى الصفحة الرئيسية</strong> ليعمل كأيقونة تطبيق مستقل ومتزامن أونلاين.
+        </div>
+      </details>
+
       <span class="login-credit">انشاء وبرمجة وتصميم : Mustafa Hussein</span>
-      <div class="ios-tip-box">
-        📱 <strong>نسخة الآيفون والأجهزة المحمولة (مرتبطة أونلاين):</strong> هذا الملف يعمل كتطبيق مستقل ومرتبط مباشرة بقاعدة البيانات السحابية. يمكنك نقله عبر <strong>واتساب / تيليكرام / AirDrop</strong> لأي جهاز، ولتثبيته كأيقونة على شاشة الآيفون افتحه في <strong>Safari</strong> واضغط <strong>مشاركة (Share) ⬆️ ← إضافة إلى الصفحة الرئيسية</strong>.
-      </div>
     </div>
   </div>
 </div>
@@ -2753,6 +3060,11 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="img-drop-tip-bar no-print">
+      <span>🖼️ جميع المواد مزوّدة بصور توضيحية جاهزة — يمكنك <strong>سحب وإفلات أي صورة حقيقية من جهازك</strong> مباشرةً فوق صورة أي مادة (في البطاقات أو الجدول) لاستبدالها وحفظها أونلاين.</span>
+      <span style="font-size:0.75rem;color:#065f46;white-space:nowrap;">● نقطة خضراء = صورة حقيقية مرفوعة</span>
     </div>
 
     <!-- PRO CARDS CONTAINER -->
@@ -3215,15 +3527,16 @@
 
     <div class="form-group">
       <label>صورة المادة (اختياري — تُضغط تلقائياً وتتزامن أونلاين)</label>
-      <div class="item-media-box">
-        <div class="item-media-preview" id="newItemImgPreview">🖼️</div>
+      <div class="item-media-box" id="newItemImgBox" onclick="document.getElementById('newItemImgInput').click()">
+        <div class="img-drop-overlay">⬇️ أفلت الصورة هنا لرفعها مباشرة</div>
+        <div class="item-media-preview" id="newItemImgPreview" onclick="event.stopPropagation();previewModalImage('new')" title="اضغط للتكبير">🖼️</div>
         <div class="item-media-actions">
           <input type="file" id="newItemImgInput" accept="image/*" style="display:none;" onchange="handleItemImageSelected(event, 'new')">
           <div class="item-media-btns">
-            <button type="button" class="mini-btn" style="color:var(--navy);border-color:var(--gold);background:#ffffff;" onclick="document.getElementById('newItemImgInput').click()">📷 اختيار / تصوير صورة</button>
-            <button type="button" class="mini-btn mini-btn-del" id="newItemImgClearBtn" style="display:none;" onclick="clearItemImageSelection('new')">🗑️ إزالة</button>
+            <button type="button" class="mini-btn" style="color:var(--navy);border-color:var(--gold);background:#ffffff;" onclick="event.stopPropagation();document.getElementById('newItemImgInput').click()">📷 اختيار / تصوير صورة</button>
+            <button type="button" class="mini-btn mini-btn-del" id="newItemImgClearBtn" style="display:none;" onclick="event.stopPropagation();clearItemImageSelection('new')">🗑️ إزالة</button>
           </div>
-          <span class="item-media-hint" id="newItemImgHint">لا توجد صورة محددة.</span>
+          <span class="item-media-hint" id="newItemImgHint">اسحب وأفلت صورة من الخارج هنا، أو الصق (Ctrl+V)، أو اضغط للاختيار (أقصى بُعد: 480px JPEG).</span>
         </div>
       </div>
     </div>
@@ -3310,15 +3623,16 @@
 
     <div class="form-group">
       <label>صورة المادة (اختياري — تُضغط تلقائياً وتتزامن أونلاين)</label>
-      <div class="item-media-box">
-        <div class="item-media-preview" id="editItemImgPreview">🖼️</div>
+      <div class="item-media-box" id="editItemImgBox" onclick="document.getElementById('editItemImgInput').click()">
+        <div class="img-drop-overlay">⬇️ أفلت الصورة هنا لاستبدالها مباشرة</div>
+        <div class="item-media-preview" id="editItemImgPreview" onclick="event.stopPropagation();previewModalImage('edit')" title="اضغط للتكبير">🖼️</div>
         <div class="item-media-actions">
           <input type="file" id="editItemImgInput" accept="image/*" style="display:none;" onchange="handleItemImageSelected(event, 'edit')">
           <div class="item-media-btns">
-            <button type="button" class="mini-btn" style="color:var(--navy);border-color:var(--gold);background:#ffffff;" onclick="document.getElementById('editItemImgInput').click()">📷 تغيير / تصوير صورة</button>
-            <button type="button" class="mini-btn mini-btn-del" id="editItemImgClearBtn" style="display:none;" onclick="clearItemImageSelection('edit')">🗑️ إزالة الصورة</button>
+            <button type="button" class="mini-btn" style="color:var(--navy);border-color:var(--gold);background:#ffffff;" onclick="event.stopPropagation();document.getElementById('editItemImgInput').click()">📷 تغيير / تصوير صورة</button>
+            <button type="button" class="mini-btn mini-btn-del" id="editItemImgClearBtn" style="display:none;" onclick="event.stopPropagation();clearItemImageSelection('edit')">🗑️ إزالة الصورة</button>
           </div>
-          <span class="item-media-hint" id="editItemImgHint">لا توجد صورة مرفقة حالياً.</span>
+          <span class="item-media-hint" id="editItemImgHint">اسحب وأفلت صورة من الخارج هنا، أو الصق (Ctrl+V)، أو اضغط للاختيار.</span>
         </div>
       </div>
     </div>
@@ -3403,12 +3717,25 @@
   <div class="modal modal-sm">
     <h3 style="gap:8px;flex-wrap:wrap;">
       <span id="lightboxTitle">صورة المادة</span>
-      <button type="button" class="mini-btn" onclick="closeImageLightbox()">✕ إغلاق</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <a id="lightboxDownloadBtn" class="mini-btn" href="" download style="text-decoration:none;color:var(--navy);border-color:var(--gold);background:#ffffff;">⬇️ تحميل</a>
+        <button type="button" class="mini-btn" onclick="closeImageLightbox()">✕ إغلاق</button>
+      </div>
     </h3>
-    <div class="lightbox-img-wrap">
+    <div class="lightbox-img-wrap" id="lightboxImgWrap">
+      <div class="img-drop-overlay">⬇️ أفلت الصورة الجديدة هنا لاستبدالها فوراً</div>
       <img id="lightboxImgEl" src="" alt="صورة المادة">
     </div>
     <div id="lightboxMeta" style="margin-top:10px;font-size:0.84rem;color:var(--text-muted);font-weight:700;"></div>
+    <div id="lightboxDropZone" class="lightbox-drop-zone" onclick="document.getElementById('lightboxDirectFileInput').click()">
+      <div class="img-drop-overlay">⬇️ أفلت الصورة الجديدة هنا لاستبدالها فوراً</div>
+      <span>📥 استبدال بصورة حقيقية: اسحب وأفلت صورة هنا أو اضغط للاختيار (أو Ctrl+V)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <input type="file" id="lightboxDirectFileInput" accept="image/*" style="display:none;" onchange="handleLightboxDirectFileSelect(event)">
+        <button type="button" class="mini-btn" onclick="event.stopPropagation();document.getElementById('lightboxDirectFileInput').click()">📤 رفع صورة</button>
+        <button type="button" class="mini-btn mini-btn-del" id="lightboxRevertBtn" style="display:none;" onclick="event.stopPropagation();resetItemToDefaultImage(activeLightboxUid)">↺ العودة للتوضيحية</button>
+      </div>
+    </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-gold" id="lightboxEditBtn" onclick="">✏️ تعديل المادة / تغيير الصورة</button>
       <button type="button" class="btn" onclick="closeImageLightbox()">إغلاق</button>
@@ -3747,7 +4074,7 @@ function showToast(msg, kind = 'info', durationMs = 3400) {
   const wrap = document.getElementById('toastContainer');
   if (!wrap) return;
   const el = document.createElement('div');
-  el.className = 'app-toast' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
+  el.className = 'app-toast' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : kind === 'warn' ? ' warn' : '');
   el.textContent = msg;
   wrap.appendChild(el);
   setTimeout(() => {
@@ -4099,15 +4426,21 @@ function clearItemImageSelection(mode) {
   const clearBtn = document.getElementById(mode === 'edit' ? 'editItemImgClearBtn' : 'newItemImgClearBtn');
   const hintEl = document.getElementById(mode === 'edit' ? 'editItemImgHint' : 'newItemImgHint');
   const inputEl = document.getElementById(mode === 'edit' ? 'editItemImgInput' : 'newItemImgInput');
-  if (previewEl) previewEl.innerHTML = '🖼️';
   if (clearBtn) clearBtn.style.display = 'none';
   if (inputEl) inputEl.value = '';
   if (mode === 'edit') {
     pendingEditItemImage = { dataUrl: '', size: 0, remove: true, changed: true };
-    if (hintEl) hintEl.textContent = 'سيتم إزالة الصورة عند حفظ التعديلات.';
+    const uid = document.getElementById('editItemUid')?.value;
+    const it = uid ? items.find(x => x.uid === uid) : null;
+    const defSvg = it ? getDefaultItemImageDataUrl(it) : null;
+    if (previewEl) previewEl.innerHTML = defSvg ? `<img src="${defSvg}" alt="معاينة الصورة التوضيحية">` : '🖼️';
+    if (hintEl) hintEl.textContent = defSvg
+      ? 'سيتم حذف الصورة الحقيقية والعودة للصورة التوضيحية عند حفظ التعديلات.'
+      : 'سيتم إزالة الصورة عند حفظ التعديلات.';
   } else {
     pendingNewItemImage = { dataUrl: '', size: 0, changed: false };
-    if (hintEl) hintEl.textContent = 'لا توجد صورة محددة.';
+    if (previewEl) previewEl.innerHTML = '🖼️';
+    if (hintEl) hintEl.textContent = 'اسحب وأفلت صورة من الخارج هنا، أو الصق (Ctrl+V)، أو اضغط للاختيار (أقصى بُعد: 480px JPEG).';
   }
 }
 
@@ -4121,44 +4454,118 @@ function hydrateVisibleItemImages() {
     const ts = Number(img.dataset.mediaTs) || 0;
     img.dataset.mediaLoaded = '1';
     MediaStore.getItemImage(uid, ts).then(url => {
-      if (url && document.body.contains(img)) {
+      if (!document.body.contains(img)) return;
+      if (url) {
         img.src = url;
         img.classList.remove('is-loading');
         img.style.display = '';
-      } else if (document.body.contains(img)) {
-        img.style.display = 'none';
+      } else {
+        const it = items.find(x => x.uid === uid);
+        const defSvg = it ? getDefaultItemImageDataUrl(it) : null;
+        if (defSvg) {
+          img.src = defSvg;
+          img.classList.remove('is-loading');
+          img.style.display = '';
+        } else {
+          img.style.display = 'none';
+        }
       }
     }).catch(() => {});
   });
 }
 
-async function openImageLightbox(uid) {
-  const it = items.find(x => x.uid === uid);
-  if (!it) return;
-  activeLightboxUid = uid;
+function updateLightboxDisplay(title, metaText, dataUrl, uid = null) {
   const titleEl = document.getElementById('lightboxTitle');
   const metaEl = document.getElementById('lightboxMeta');
   const imgEl = document.getElementById('lightboxImgEl');
+  const dlBtn = document.getElementById('lightboxDownloadBtn');
+  const dropZone = document.getElementById('lightboxDropZone');
+  const revBtn = document.getElementById('lightboxRevertBtn');
   const editBtn = document.getElementById('lightboxEditBtn');
-  if (titleEl) titleEl.textContent = it.name;
-  const dMeta = DEPT_META[it.dept] || DEPT_META.elec;
-  const pTxt = Number(it.price) > 0 ? formatIQD(it.price) : 'غير محدد';
-  if (metaEl) metaEl.textContent = `${dMeta.icon} ${dMeta.short} • الرصيد: ${Number(it.qty).toLocaleString('en-US')} ${it.unit || 'عدد'} • السعر: ${pTxt}`;
-  if (imgEl) imgEl.src = TRANSPARENT_PX;
+
+  activeLightboxUid = uid;
+  if (titleEl) titleEl.textContent = title || 'صورة المادة';
+  if (metaEl) metaEl.textContent = metaText || '';
+  if (imgEl) imgEl.src = dataUrl || TRANSPARENT_PX;
+
+  if (dlBtn) {
+    if (dataUrl && dataUrl !== TRANSPARENT_PX) {
+      const isSvg = String(dataUrl).startsWith('data:image/svg+xml');
+      dlBtn.href = dataUrl;
+      dlBtn.download = `${String(title || 'item').replace(/[\s\/\\:*?"<>|]+/g, '_')}.${isSvg ? 'svg' : 'jpg'}`;
+      dlBtn.style.display = 'inline-flex';
+    } else {
+      dlBtn.style.display = 'none';
+    }
+  }
+  if (dropZone) dropZone.style.display = uid ? 'flex' : 'none';
+  if (revBtn) {
+    const it = uid ? items.find(x => x.uid === uid) : null;
+    revBtn.style.display = (it && it.hasImage && hasDefaultItemImage(it)) ? 'inline-flex' : 'none';
+  }
   if (editBtn) {
-    editBtn.onclick = () => {
-      closeImageLightbox();
-      openEditModal(uid);
-    };
+    if (uid) {
+      editBtn.style.display = 'inline-flex';
+      editBtn.onclick = () => {
+        closeImageLightbox();
+        openEditModal(uid);
+      };
+    } else {
+      editBtn.style.display = 'none';
+      editBtn.onclick = null;
+    }
   }
   document.getElementById('imageLightboxModal').classList.add('open');
-  const url = await MediaStore.getItemImage(uid, it.imgUpdatedAt || 0);
-  if (url && activeLightboxUid === uid && imgEl) {
-    imgEl.src = url;
-  } else if (!url && imgEl) {
-    closeImageLightbox();
-    showToast('الصورة غير متوفرة حالياً (تحقق من الاتصال بالإنترنت).', 'err');
+}
+
+function previewModalImage(mode) {
+  const isEdit = mode === 'edit';
+  const previewEl = document.getElementById(isEdit ? 'editItemImgPreview' : 'newItemImgPreview');
+  const img = previewEl ? previewEl.querySelector('img') : null;
+  if (!img || !img.src) return;
+  const nameVal = document.getElementById(isEdit ? 'editItemName' : 'newItemName')?.value?.trim() || 'معاينة الصورة';
+  const isSvg = img.src.startsWith('data:image/svg+xml');
+  updateLightboxDisplay(nameVal, isSvg ? '🎨 معاينة الصورة التوضيحية الافتراضية' : 'معاينة الصورة المختارة قبل الحفظ', img.src, null);
+}
+
+async function openImageLightbox(uid) {
+  const it = items.find(x => x.uid === uid);
+  if (!it) return;
+  const dMeta = DEPT_META[it.dept] || DEPT_META.elec;
+  const pTxt = Number(it.price) > 0 ? formatIQD(it.price) : 'غير محدد';
+  const baseMeta = `${dMeta.icon} ${dMeta.short} • الرصيد: ${Number(it.qty).toLocaleString('en-US')} ${it.unit || 'عدد'} • السعر: ${pTxt}`;
+  const defUrl = getDefaultItemImageDataUrl(it);
+
+  if (it.hasImage) {
+    updateLightboxDisplay(it.name, `${baseMeta} • ⏳ جاري تحميل الصورة الحقيقية...`, defUrl || TRANSPARENT_PX, uid);
+    const url = await MediaStore.getItemImage(uid, it.imgUpdatedAt || 0);
+    if (activeLightboxUid !== uid) return;
+    if (url) {
+      updateLightboxDisplay(it.name, `${baseMeta} • ✅ صورة حقيقية محفوظة أونلاين`, url, uid);
+    } else if (defUrl) {
+      updateLightboxDisplay(it.name, `${baseMeta} • ⚠️ تعذر جلب الصورة الحقيقية — تُعرض التوضيحية مؤقتاً`, defUrl, uid);
+      showToast('تعذر تحميل الصورة الحقيقية حالياً — تم عرض التوضيحية.', 'warn');
+    } else {
+      closeImageLightbox();
+      showToast('الصورة غير متوفرة حالياً (تحقق من الاتصال بالإنترنت).', 'err');
+    }
+    return;
   }
+
+  if (defUrl) {
+    updateLightboxDisplay(it.name, `${baseMeta} • 🎨 صورة توضيحية افتراضية (اسحب صورة حقيقية لاستبدالها)`, defUrl, uid);
+    return;
+  }
+
+  const placeholderSvg = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="200" viewBox="0 0 280 200">` +
+    `<rect width="280" height="200" rx="14" fill="#f3efe4" stroke="#c9a44b" stroke-width="2" stroke-dasharray="8,6"/>` +
+    `<text x="140" y="92" text-anchor="middle" font-size="38">📷</text>` +
+    `<text x="140" y="132" text-anchor="middle" font-family="Cairo,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#14213d">لا توجد صورة مرفقة بعد</text>` +
+    `<text x="140" y="156" text-anchor="middle" font-family="Cairo,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">اسحب صورة أو اضغط بالأسفل للرفع</text>` +
+    `</svg>`
+  );
+  updateLightboxDisplay(it.name, `${baseMeta} • لا توجد صورة مرفوعة بعد`, placeholderSvg, uid);
 }
 
 function closeImageLightbox() {
@@ -4570,7 +4977,16 @@ function showLoginError(msg) {
 
 function toggleLoginPassVisibility() {
   const inp = document.getElementById('loginPasswordInput');
-  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+  const btn = document.getElementById('loginEyeBtn');
+  if (!inp) return;
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  if (btn) {
+    btn.innerHTML = show
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+  }
 }
 
 function selectLoginDept(dept) {
@@ -4687,6 +5103,11 @@ function logoutToLoginScreen() {
   if (passInp) {
     passInp.value = '';
     passInp.type = 'password';
+  }
+  const eyeBtn = document.getElementById('loginEyeBtn');
+  if (eyeBtn) {
+    eyeBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    eyeBtn.setAttribute('aria-pressed', 'false');
   }
   hideLoginError();
 }
@@ -4932,11 +5353,9 @@ function renderInstantSearchPanel(q, filtered) {
       ? `<span class="instant-price-pill">${formatIQD(priceNum)}</span>`
       : `<span class="instant-price-pill no-price">السعر غير محدد</span>`;
     const catHint = it.category ? ` • ${escapeHtml(it.category)}` : '';
-    const thumbHtml = it.hasImage
-      ? `<img class="instant-item-thumb is-loading" src="${TRANSPARENT_PX}" data-media-uid="${escapeHtml(it.uid)}" data-media-ts="${it.imgUpdatedAt || 0}" alt="${escapeHtml(it.name)}" onclick="openImageLightbox('${it.uid}')" title="عرض صورة المادة">`
-      : '';
+    const thumbHtml = renderItemThumbSlotHtml(it, 'instant-slot');
     return `
-      <div class="instant-item-card">
+      <div class="instant-item-card" ondragenter="onItemDropZoneDragEnter(event,this)" ondragover="onItemDropZoneDragOver(event,this)" ondragleave="onItemDropZoneDragLeave(event,this)" ondrop="onItemDropZoneDrop(event,this,'${escapeHtml(it.uid)}')">
         <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
           ${thumbHtml}
           <div style="min-width:0;">
@@ -4954,6 +5373,7 @@ function renderInstantSearchPanel(q, filtered) {
       </div>
     `;
   }).join('');
+  hydrateVisibleItemImages();
 }
 
 let invViewMode = localStorage.getItem('badoor_inv_view_mode') || (window.innerWidth <= 900 ? 'cards' : 'cards');
@@ -5070,14 +5490,12 @@ function renderTable() {
 
       const seqDisplay = activeDept === 'ALL' ? (idx + 1) : (it.seq || (idx + 1));
 
-      const cardThumbHtml = it.hasImage
-        ? `<img class="pic-thumb-img is-loading" src="${TRANSPARENT_PX}" data-media-uid="${escapeHtml(it.uid)}" data-media-ts="${it.imgUpdatedAt || 0}" alt="${escapeHtml(it.name)}" onclick="openImageLightbox('${it.uid}')" title="اضغط لتكبير الصورة">`
-        : '';
+      const cardThumbHtml = renderItemThumbSlotHtml(it, 'pic-slot');
       const addPhotoMiniBtn = !it.hasImage
         ? `<button type="button" class="pic-add-photo-btn" onclick="openEditModal('${it.uid}')" title="إرفاق صورة للمادة">📷 صورة</button>`
         : '';
 
-      return `<article class="pro-item-card ${cardStateClass}">
+      return `<article class="pro-item-card ${cardStateClass}" ondragenter="onItemDropZoneDragEnter(event,this)" ondragover="onItemDropZoneDragOver(event,this)" ondragleave="onItemDropZoneDragLeave(event,this)" ondrop="onItemDropZoneDrop(event,this,'${escapeHtml(it.uid)}')">
         <div>
           <div class="pic-header">
             <div class="pic-head-right">
@@ -5150,10 +5568,10 @@ function renderTable() {
 
     const seqDisplay = activeDept === 'ALL' ? (idx + 1) : (it.seq || (idx + 1));
 
-    return `<tr>
+    return `<tr ondragenter="onItemDropZoneDragEnter(event,this)" ondragover="onItemDropZoneDragOver(event,this)" ondragleave="onItemDropZoneDragLeave(event,this)" ondrop="onItemDropZoneDrop(event,this,'${escapeHtml(it.uid)}')">
       <td data-label="التسلسل" style="color:var(--text-muted);font-weight:700;">${seqDisplay}</td>
       <td data-label="القسم"><span class="dept-badge ${dMeta.badgeClass}">${dMeta.icon} ${dMeta.short}</span></td>
-      <td class="mobile-card-title" style="font-weight:700;"><div class="tbl-name-flex">${it.hasImage ? `<img class="tbl-thumb-img is-loading" src="${TRANSPARENT_PX}" data-media-uid="${escapeHtml(it.uid)}" data-media-ts="${it.imgUpdatedAt || 0}" alt="${escapeHtml(it.name)}" onclick="openImageLightbox('${it.uid}')" title="عرض صورة المادة">` : ''}<span>${formatColoredName(it.name)}</span></div></td>
+      <td class="mobile-card-title" style="font-weight:700;"><div class="tbl-name-flex">${renderItemThumbSlotHtml(it, 'tbl-slot')}<span>${formatColoredName(it.name)}</span></div></td>
       <td data-label="التصنيف"><span class="badge-cat">${escapeHtml(it.category || '—')}</span></td>
       <td data-label="اللون">${colorBadge}</td>
       <td data-label="الوحدة" style="color:var(--text-muted);font-size:0.83rem;font-weight:700;">${escapeHtml(it.unit || 'عدد')}</td>
@@ -6434,7 +6852,7 @@ function resetNewItemImageUI() {
   const inp = document.getElementById('newItemImgInput');
   if (p) p.innerHTML = '🖼️';
   if (c) c.style.display = 'none';
-  if (h) h.textContent = 'لا توجد صورة محددة.';
+  if (h) h.textContent = 'اسحب وأفلت صورة من الخارج هنا، أو الصق (Ctrl+V)، أو اضغط للاختيار (أقصى بُعد: 480px JPEG).';
   if (inp) inp.value = '';
 }
 
@@ -6636,24 +7054,32 @@ function openEditModal(uid) {
   const h = document.getElementById('editItemImgHint');
   const inp = document.getElementById('editItemImgInput');
   if (inp) inp.value = '';
+  const defEditSvg = getDefaultItemImageDataUrl(it);
   if (it.hasImage) {
-    if (p) p.innerHTML = '⏳';
+    if (p) p.innerHTML = defEditSvg ? `<img src="${defEditSvg}" alt="صورة توضيحية">` : '⏳';
     if (c) c.style.display = 'inline-flex';
-    if (h) h.textContent = 'جاري تحميل الصورة الحالية...';
+    if (h) h.textContent = 'جاري تحميل الصورة الحقيقية الحالية...';
     MediaStore.getItemImage(it.uid, it.imgUpdatedAt || 0).then(url => {
       if (document.getElementById('editItemUid').value !== it.uid || pendingEditItemImage.changed) return;
       if (url && p) {
-        p.innerHTML = `<img src="${url}" alt="صورة المادة" onclick="openImageLightbox('${it.uid}')">`;
-        if (h) h.textContent = 'توجد صورة مرفقة — يمكنك تغييرها أو إزالتها.';
+        p.innerHTML = `<img src="${url}" alt="صورة المادة">`;
+        if (h) h.textContent = '✅ صورة حقيقية مرفقة — اسحب صورة جديدة لاستبدالها أو اضغط إزالة للعودة للتوضيحية.';
+      } else if (defEditSvg && p) {
+        p.innerHTML = `<img src="${defEditSvg}" alt="صورة توضيحية">`;
+        if (h) h.textContent = 'تعذر جلب الصورة الحقيقية حالياً — تُعرض التوضيحية.';
       } else {
         if (p) p.innerHTML = '🖼️';
         if (h) h.textContent = 'تعذر تحميل الصورة حالياً.';
       }
     });
+  } else if (defEditSvg) {
+    if (p) p.innerHTML = `<img src="${defEditSvg}" alt="صورة توضيحية">`;
+    if (c) c.style.display = 'none';
+    if (h) h.textContent = '🎨 صورة توضيحية افتراضية — اسحب وأفلت صورة حقيقية من الخارج هنا أو الصق (Ctrl+V) أو اضغط للاستبدال.';
   } else {
     if (p) p.innerHTML = '🖼️';
     if (c) c.style.display = 'none';
-    if (h) h.textContent = 'لا توجد صورة مرفقة حالياً.';
+    if (h) h.textContent = 'اسحب وأفلت صورة من الخارج هنا، أو الصق (Ctrl+V)، أو اضغط للاختيار.';
   }
 
   document.getElementById('editModal').classList.add('open');
@@ -7299,6 +7725,1006 @@ function exportStyledXLSX() {
   }
 }
 
+/* ================= BUILT-IN SVG ILLUSTRATIONS FOR ALL 186 ITEMS + DRAG & DROP ================= */
+const defaultItemImageCache = new Map();
+
+function escSvg(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+
+function wrapProductSvg(dept, badgeText, innerSvg, topLabel = '') {
+  const theme = {
+    elec:  { bg1: '#fdfaf0', bg2: '#efe5c8', border: '#c9a44b', badge: '#14213d', badgeFg: '#fde68a' },
+    mech:  { bg1: '#f4f8fc', bg2: '#dce9f4', border: '#6b9bc3', badge: '#0f2942', badgeFg: '#bae6fd' },
+    civil: { bg1: '#f5f7f3', bg2: '#dfe7dc', border: '#7b9974', badge: '#1f2d24', badgeFg: '#dcfce7' }
+  }[dept] || { bg1: '#f7f5ef', bg2: '#e6e2d8', border: '#b47b18', badge: '#14213d', badgeFg: '#fde68a' };
+
+  const topW = Math.min(148, Math.max(52, String(topLabel || '').length * 9 + 20));
+  const topTag = topLabel
+    ? `<rect x="16" y="14" width="${topW}" height="24" rx="12" fill="rgba(20,33,61,0.08)"/><text x="${16 + topW / 2}" y="30" text-anchor="middle" font-family="Cairo,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#14213d">${escSvg(topLabel)}</text>`
+    : '';
+
+  const badgeStr = String(badgeText || '');
+  const badgeWidth = Math.min(212, Math.max(82, badgeStr.length * 10.5 + 30));
+  const bx = (240 - badgeWidth) / 2;
+  const badgeFont = badgeStr.length > 16 ? '11.5' : (badgeStr.length > 12 ? '12.5' : '14');
+  const badge = badgeStr
+    ? `<rect x="${bx}" y="190" width="${badgeWidth}" height="32" rx="16" fill="${theme.badge}" stroke="${theme.border}" stroke-width="1.5"/><text x="120" y="211" text-anchor="middle" font-family="Cairo,Segoe UI,Arial,sans-serif" font-size="${badgeFont}" font-weight="800" fill="${theme.badgeFg}">${escSvg(badgeStr)}</text>`
+    : '';
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${theme.bg1}"/>
+        <stop offset="100%" stop-color="${theme.bg2}"/>
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="234" height="234" rx="26" fill="url(#bg)" stroke="${theme.border}" stroke-width="3"/>
+    ${topTag}
+    ${innerSvg}
+    ${badge}
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function getWirePalette(name) {
+  const u = String(name || '').toUpperCase();
+  if (u.includes('YELLOW')) return { main: '#facc15', dark: '#ca8a04', lite: '#fef08a', tag: 'YELLOW' };
+  if (u.includes('RED') || name.includes('احمر')) return { main: '#dc2626', dark: '#991b1b', lite: '#fca5a5', tag: 'RED' };
+  if (u.includes('BLUE') || name.includes('ازرق')) return { main: '#2563eb', dark: '#1e40af', lite: '#93c5fd', tag: 'BLUE' };
+  if (u.includes('BLACK') || name.includes('اسود') || name.includes('الاسود')) return { main: '#27272a', dark: '#09090b', lite: '#52525b', tag: 'BLACK' };
+  if (u.includes('GREEN')) return { main: '#16a34a', dark: '#166534', lite: '#86efac', tag: 'GREEN' };
+  if (u.includes('GROUND')) return { main: '#16a34a', dark: '#eab308', lite: '#facc15', tag: 'GROUND', isGround: true };
+  if (name.includes('برتقالي')) return { main: '#ea580c', dark: '#9a3412', lite: '#fdba74', tag: 'ORANGE' };
+  if (name.includes('بنفسجي')) return { main: '#7c3aed', dark: '#5b21b6', lite: '#c4b5fd', tag: 'PURPLE' };
+  if (name.includes('الرصاصي')) return { main: '#64748b', dark: '#334155', lite: '#94a3b8', tag: 'GREY' };
+  return { main: '#64748b', dark: '#334155', lite: '#cbd5e1', tag: '' };
+}
+
+function drawArmoredCable(cores) {
+  const n = Math.min(5, Math.max(1, Number(cores) || 3));
+  const colors = ['#dc2626', '#facc15', '#2563eb', '#18181b', '#16a34a'];
+  let pos = [[120, 108]];
+  let rCore = 28;
+  if (n === 3) { pos = [[120, 88], [98, 124], [142, 124]]; rCore = 19; }
+  else if (n === 4) { pos = [[100, 90], [140, 90], [100, 126], [140, 126]]; rCore = 17; }
+  else if (n === 5) { pos = [[120, 80], [147, 100], [137, 130], [103, 130], [93, 100]]; rCore = 14.5; }
+  const coresSvg = pos.map(([cx, cy], i) => `
+    <circle cx="${cx}" cy="${cy}" r="${rCore}" fill="${colors[i]}" stroke="#f8fafc" stroke-width="2"/>
+    <circle cx="${cx}" cy="${cy}" r="${(rCore * 0.56).toFixed(1)}" fill="#d97706" stroke="#92400e" stroke-width="1.2"/>
+    <circle cx="${cx - 3}" cy="${cy - 3}" r="${(rCore * 0.18).toFixed(1)}" fill="#fde68a" opacity="0.8"/>
+  `).join('');
+  return `
+    <rect x="40" y="96" width="84" height="44" rx="14" fill="#18181b"/>
+    <circle cx="120" cy="108" r="56" fill="#18181b" stroke="#475569" stroke-width="4"/>
+    <circle cx="120" cy="108" r="47" fill="#334155" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+    ${coresSvg}
+  `;
+}
+
+function drawWireCoil(p) {
+  const groundStripe = p.isGround
+    ? `<ellipse cx="120" cy="108" rx="52" ry="44" fill="none" stroke="#facc15" stroke-width="10" stroke-dasharray="14,14"/>`
+    : '';
+  return `
+    <ellipse cx="120" cy="110" rx="56" ry="48" fill="none" stroke="${p.dark}" stroke-width="22"/>
+    <ellipse cx="120" cy="108" rx="52" ry="44" fill="none" stroke="${p.main}" stroke-width="18"/>
+    ${groundStripe}
+    <ellipse cx="120" cy="106" rx="44" ry="37" fill="none" stroke="${p.lite}" stroke-width="3" opacity="0.65"/>
+    <path d="M168 112 Q194 128 190 154" fill="none" stroke="${p.main}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M190 154 L189 167" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+  `;
+}
+
+function drawLedFixture(kind, wattText) {
+  if (kind === 'updown') {
+    return `
+      <polygon points="100,82 140,82 162,38 78,38" fill="#fde047" opacity="0.45"/>
+      <polygon points="100,136 140,136 162,178 78,178" fill="#fde047" opacity="0.45"/>
+      <rect x="92" y="76" width="56" height="64" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+      <rect x="98" y="84" width="44" height="48" rx="4" fill="#334155"/>
+      <text x="120" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#fde68a">${escSvg(wattText)}</text>`;
+  }
+  if (kind === 'spot') {
+    return `
+      <polygon points="106,108 158,108 192,176 74,176" fill="#fef08a" opacity="0.5"/>
+      <rect x="86" y="48" width="68" height="22" rx="10" fill="#334155"/>
+      <polygon points="94,68 146,68 160,112 80,112" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+      <ellipse cx="120" cy="112" rx="38" ry="12" fill="#fef9c3" stroke="#b47b18" stroke-width="2.5"/>`;
+  }
+  if (kind === 'square') {
+    return `
+      <rect x="52" y="50" width="136" height="122" rx="14" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+      <rect x="64" y="62" width="112" height="98" rx="8" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+      <rect x="76" y="74" width="88" height="74" rx="6" fill="#fefce8"/>
+      <text x="120" y="117" text-anchor="middle" font-size="22" font-weight="800" fill="#14213d">${escSvg(wattText)}</text>`;
+  }
+  return `
+    <circle cx="120" cy="110" r="64" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+    <circle cx="120" cy="110" r="53" fill="${kind === 'white' ? '#ffffff' : '#fef9c3'}" stroke="${kind === 'white' ? '#93c5fd' : '#facc15'}" stroke-width="3"/>
+    <circle cx="120" cy="110" r="36" fill="${kind === 'white' ? '#f0f9ff' : '#fef3c7'}" opacity="0.9"/>
+    <text x="120" y="116" text-anchor="middle" font-size="21" font-weight="800" fill="#14213d">${escSvg(wattText)}</text>`;
+}
+
+function drawDolapCabinet(name) {
+  const u = name.toUpperCase();
+  const isBronze = u.includes('BRONZE');
+  const isAmalfi = u.includes('AMALFI');
+  const body = isBronze ? '#8b5a2b' : (isAmalfi ? '#5f859b' : '#94a3b8');
+  const dark = isBronze ? '#5c3a1a' : (isAmalfi ? '#3b596b' : '#475569');
+  const basinX = u.includes('RIGHT') ? 132 : (u.includes('LEFT') ? 76 : 104);
+  const dim = (u.match(/\d+\*\d+\*\d+/) || [''])[0].replace(/\*/g, '×');
+  const side = u.includes('RIGHT') ? 'RIGHT' : (u.includes('LEFT') ? 'LEFT' : (u.includes('CENTER') ? 'CENTER' : (u.includes('TIP A') ? 'TIP A' : '')));
+  return {
+    badge: `${dim} ${side}`.trim() || 'DOLAP',
+    svg: `
+      <rect x="44" y="42" width="152" height="58" rx="6" fill="#e0f2fe" stroke="${dark}" stroke-width="3.5"/>
+      <line x1="60" y1="54" x2="96" y2="86" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+      <rect x="40" y="106" width="160" height="20" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+      <rect x="${basinX}" y="102" width="44" height="14" rx="7" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+      <rect x="44" y="126" width="152" height="48" rx="5" fill="${body}" stroke="${dark}" stroke-width="3"/>
+      <line x1="120" y1="126" x2="120" y2="174" stroke="${dark}" stroke-width="2.5"/>
+      <rect x="92" y="144" width="18" height="4" rx="2" fill="#e2e8f0"/>
+      <rect x="130" y="144" width="18" height="4" rx="2" fill="#e2e8f0"/>`
+  };
+}
+
+function buildDefaultItemSvg(it) {
+  const uid = String(it.uid || '');
+  const dept = it.dept || 'elec';
+  const name = String(it.name || '');
+  const u = name.toUpperCase();
+
+  // ---- ELECTRICAL (59 items: EL-1 .. EL-59) ----
+  if (uid === 'EL-1') return wrapProductSvg(dept, '14W EAGLE', drawLedFixture('round', '14W'), 'LED');
+  if (uid === 'EL-2') return wrapProductSvg(dept, '6W UP-DOWN', drawLedFixture('updown', '6W'), 'WALL');
+  if (uid === 'EL-3') return wrapProductSvg(dept, '6W SPOT', drawLedFixture('spot', '6W'), 'SPOTLIGHT');
+  if (uid === 'EL-4') return wrapProductSvg(dept, '16W LIGHT', drawLedFixture('round', '16W'), 'LED');
+  if (uid === 'EL-5') return wrapProductSvg(dept, '12W WHITE', drawLedFixture('white', '12W'), 'WHITE');
+  if (uid === 'EL-6') return wrapProductSvg(dept, '9W GUIDE', drawLedFixture('round', '9W'), 'GUIDE');
+  if (uid === 'EL-7') return wrapProductSvg(dept, '24W LIGHT', drawLedFixture('round', '24W'), 'LED');
+  if (uid === 'EL-8') return wrapProductSvg(dept, '36W LIGHT', drawLedFixture('square', '36W'), 'PANEL');
+  if (uid === 'EL-9') return wrapProductSvg(dept, '22W LIGHT', drawLedFixture('square', '22W'), 'PANEL');
+
+  if (/^EL-(1\d|2[0-4])$/.test(uid)) {
+    const p = getWirePalette(name);
+    const gauge = (name.match(/4\.0|2\.5|1\.5/) || [''])[0];
+    return wrapProductSvg(dept, `${gauge}mm² ${p.tag}`.trim(), drawWireCoil(p), 'WIRE');
+  }
+
+  if (uid === 'EL-25') return wrapProductSvg(dept, 'LEGRAND A13', `
+    <rect x="60" y="54" width="120" height="114" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="3.5"/>
+    <rect x="74" y="68" width="92" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="112" y="84" width="16" height="22" rx="2" fill="#1e293b"/>
+    <rect x="88" y="118" width="18" height="12" rx="2" fill="#1e293b"/>
+    <rect x="134" y="118" width="18" height="12" rx="2" fill="#1e293b"/>
+    <rect x="150" y="76" width="10" height="16" rx="2" fill="#dc2626"/>`, 'SOCKET');
+
+  if (uid === 'EL-26') return wrapProductSvg(dept, 'WATERPROOF IP66', `
+    <rect x="58" y="50" width="124" height="122" rx="14" fill="#cbd5e1" stroke="#334155" stroke-width="3.5"/>
+    <rect x="72" y="64" width="96" height="94" rx="10" fill="rgba(186,230,253,0.72)" stroke="#0284c7" stroke-width="2.5"/>
+    <path d="M120 84 C106 108 102 122 120 134 C138 122 134 108 120 84 Z" fill="#0284c7"/>
+    <rect x="108" y="148" width="24" height="8" rx="4" fill="#334155"/>`, 'COVER');
+
+  if (uid === 'EL-27') return wrapProductSvg(dept, 'SATELLITE', `
+    <rect x="64" y="54" width="112" height="112" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="3.5"/>
+    <circle cx="120" cy="110" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+    <circle cx="120" cy="110" r="10" fill="#1e293b"/>
+    <circle cx="120" cy="110" r="3.5" fill="#d97706"/>`, 'SAT');
+
+  if (uid === 'EL-28' || uid === 'EL-29') {
+    const dual = uid === 'EL-28';
+    return wrapProductSvg(dept, dual ? '2× LAN RJ45' : '1× LAN RJ45', `
+      <rect x="62" y="54" width="116" height="112" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="3.5"/>
+      ${dual
+        ? `<rect x="78" y="92" width="34" height="36" rx="4" fill="#1e293b"/><rect x="86" y="100" width="18" height="18" fill="#64748b"/>
+           <rect x="128" y="92" width="34" height="36" rx="4" fill="#1e293b"/><rect x="136" y="100" width="18" height="18" fill="#64748b"/>`
+        : `<rect x="98" y="90" width="44" height="40" rx="5" fill="#1e293b"/><rect x="108" y="99" width="24" height="20" fill="#64748b"/>`}`, 'RJ45');
+  }
+
+  if (uid === 'EL-30' || uid === 'EL-36' || uid === 'EL-37') {
+    const lbl = uid === 'EL-30' ? 'PILLAR BOARD' : (uid === 'EL-36' ? 'MDB BOARD' : '40×60 BOARD');
+    return wrapProductSvg(dept, lbl, `
+      <rect x="64" y="40" width="112" height="136" rx="8" fill="#94a3b8" stroke="#1e293b" stroke-width="4"/>
+      <rect x="74" y="52" width="92" height="112" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+      <rect x="84" y="68" width="72" height="16" rx="3" fill="#1e293b"/>
+      <rect x="84" y="96" width="72" height="16" rx="3" fill="#334155"/>
+      <polygon points="124,120 108,144 120,144 114,160 134,136 121,136" fill="#eab308"/>`, 'PANEL');
+  }
+
+  if (/^EL-(31|32|33|34|35)$/.test(uid)) {
+    const p = uid === 'EL-34' ? { main: '#16a34a', dark: '#14532d', tag: 'KNX GREEN' }
+      : uid === 'EL-35' ? { main: '#dc2626', dark: '#7f1d1d', tag: 'KNX RED' }
+      : uid === 'EL-31' ? { main: '#334155', dark: '#0f172a', tag: 'TV 1000M' }
+      : uid === 'EL-32' ? { main: '#2563eb', dark: '#1e3a8a', tag: 'CAT6 1000M' }
+      : { main: '#0284c7', dark: '#0c4a6e', tag: 'CAT6 500M' };
+    return wrapProductSvg(dept, p.tag, `
+      <ellipse cx="120" cy="112" rx="62" ry="50" fill="#a16207" stroke="#713f12" stroke-width="3"/>
+      <ellipse cx="120" cy="108" rx="46" ry="38" fill="${p.main}" stroke="${p.dark}" stroke-width="6"/>
+      <ellipse cx="120" cy="108" rx="18" ry="15" fill="#fef3c7" stroke="#713f12" stroke-width="2.5"/>
+      <path d="M164 112 Q196 126 194 156" fill="none" stroke="${p.main}" stroke-width="8" stroke-linecap="round"/>`, 'CABLE');
+  }
+
+  if (uid === 'EL-38') return wrapProductSvg(dept, 'أعمدة إنارة', `
+    <rect x="92" y="164" width="56" height="14" rx="4" fill="#334155"/>
+    <rect x="112" y="54" width="14" height="112" rx="3" fill="#475569"/>
+    <path d="M119 56 Q126 36 168 42" fill="none" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+    <rect x="158" y="39" width="28" height="10" rx="5" fill="#1e293b"/>
+    <polygon points="160,49 184,49 196,86 146,86" fill="#fde047" opacity="0.5"/>`, 'POLE');
+
+  if (uid === 'EL-39') return wrapProductSvg(dept, 'إنارة عامود', `
+    <polygon points="94,104 176,104 202,174 52,174" fill="#fef08a" opacity="0.52"/>
+    <path d="M36 96 L88 96" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+    <path d="M84 82 L176 82 Q192 84 188 104 L84 104 Z" fill="#1e293b"/>
+    <rect x="96" y="100" width="76" height="8" rx="4" fill="#fef9c3"/>`, 'STREET LED');
+
+  if (/^EL-(4\d|5[0-2])$/.test(uid)) {
+    const m = name.match(/(\d+)\s*[xX×]\s*([\d.]+)/);
+    const cores = m ? m[1] : '3';
+    const sz = m ? `${m[1]}×${m[2]}` : name;
+    return wrapProductSvg(dept, `كيبل ${sz}`, drawArmoredCable(cores), 'POWER');
+  }
+
+  if (uid === 'EL-53') return wrapProductSvg(dept, 'صحن ستلايت', `
+    <rect x="112" y="118" width="14" height="58" fill="#475569"/>
+    <rect x="90" y="168" width="58" height="10" rx="3" fill="#334155"/>
+    <ellipse cx="114" cy="96" rx="54" ry="44" transform="rotate(-28 114 96)" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+    <line x1="118" y1="108" x2="174" y2="86" stroke="#334155" stroke-width="4"/>
+    <rect x="170" y="76" width="16" height="18" rx="4" fill="#1e293b"/>`, 'DISH');
+
+  if (uid === 'EL-54') return wrapProductSvg(dept, 'LNB ستلايت', `
+    <rect x="92" y="74" width="56" height="44" rx="10" fill="#334155"/>
+    <ellipse cx="120" cy="64" rx="22" ry="11" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="98" y="118" width="12" height="28" rx="2" fill="#d97706"/>
+    <rect x="114" y="118" width="12" height="28" rx="2" fill="#d97706"/>
+    <rect x="130" y="118" width="12" height="28" rx="2" fill="#d97706"/>`, 'LNB');
+
+  if (uid === 'EL-55') return wrapProductSvg(dept, 'HDD هارد', `
+    <rect x="64" y="42" width="112" height="134" rx="10" fill="#94a3b8" stroke="#1e293b" stroke-width="3.5"/>
+    <circle cx="120" cy="98" r="36" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+    <circle cx="120" cy="98" r="11" fill="#334155"/>
+    <line x1="120" y1="98" x2="88" y2="148" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="88" cy="148" r="7" fill="#334155"/>`, 'STORAGE');
+
+  if (uid === 'EL-56') return wrapProductSvg(dept, 'NVR شبكات', `
+    <rect x="34" y="74" width="172" height="68" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+    <rect x="48" y="92" width="76" height="32" rx="4" fill="#334155"/>
+    <circle cx="146" cy="108" r="5" fill="#22c55e"/>
+    <circle cx="164" cy="108" r="5" fill="#38bdf8"/>
+    <circle cx="182" cy="108" r="5" fill="#facc15"/>
+    <text x="86" y="113" text-anchor="middle" font-size="14" font-weight="800" fill="#e2e8f0">NVR</text>`, 'CCTV');
+
+  if (uid === 'EL-57') return wrapProductSvg(dept, 'منهولة IT', `
+    <rect x="48" y="46" width="144" height="128" rx="10" fill="#475569" stroke="#1e293b" stroke-width="4"/>
+    <rect x="62" y="60" width="116" height="100" rx="6" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+    <text x="120" y="120" text-anchor="middle" font-size="34" font-weight="800" fill="#e2e8f0">IT</text>`, 'MANHOLE');
+
+  if (uid === 'EL-58') return wrapProductSvg(dept, 'AKUVOX', `
+    <rect x="74" y="38" width="92" height="140" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+    <circle cx="120" cy="60" r="10" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+    <rect x="86" y="80" width="68" height="58" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="120" cy="156" r="10" fill="#22c55e"/>`, 'INTERCOM');
+
+  if (uid === 'EL-59') return wrapProductSvg(dept, 'RUIJIE AX3000', `
+    <circle cx="120" cy="110" r="58" fill="#ffffff" stroke="#94a3b8" stroke-width="3.5"/>
+    <circle cx="120" cy="110" r="44" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <path d="M98 112 Q120 88 142 112" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+    <path d="M106 122 Q120 106 134 122" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="120" cy="130" r="4.5" fill="#0284c7"/>`, 'WI-FI 6');
+
+  // ---- MECHANICAL (60 items: MC-1 .. MC-60) ----
+  if (uid === 'MC-1' || uid === 'CV-39') {
+    const isDouble = uid === 'CV-39';
+    return wrapProductSvg(dept, isDouble ? '1HP دبل بشارة' : 'ماطور ماء', `
+      <rect x="52" y="88" width="84" height="58" rx="10" fill="${isDouble ? '#0f766e' : '#1d4ed8'}" stroke="#0f172a" stroke-width="3"/>
+      <line x1="68" y1="92" x2="68" y2="142" stroke="#bae6fd" stroke-width="2.5"/>
+      <line x1="84" y1="92" x2="84" y2="142" stroke="#bae6fd" stroke-width="2.5"/>
+      <line x1="100" y1="92" x2="100" y2="142" stroke="#bae6fd" stroke-width="2.5"/>
+      <circle cx="158" cy="114" r="28" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+      <rect x="150" y="66" width="18" height="24" rx="2" fill="#475569"/>
+      <rect x="58" y="146" width="118" height="12" rx="4" fill="#334155"/>`, 'PUMP');
+  }
+
+  if (/^MC-[2-7]$/.test(uid)) {
+    const isGrey = name.includes('الرصاصي');
+    const dim = (name.match(/\d+\*\d+/) || [''])[0].replace('*', '×');
+    const cMain = isGrey ? '#64748b' : '#18181b';
+    const cSlat = isGrey ? '#94a3b8' : '#3f3f46';
+    const h = dim.startsWith('20') ? 96 : 112;
+    const w = dim.startsWith('40') ? 156 : (dim.startsWith('30') ? 136 : 112);
+    const x = (240 - w) / 2, y = (180 - h) / 2 + 12;
+    let slats = '';
+    for (let sy = y + 18; sy < y + h - 10; sy += 16) {
+      slats += `<rect x="${x + 12}" y="${sy}" width="${w - 24}" height="8" rx="3" fill="${cSlat}"/>`;
+    }
+    return wrapProductSvg(dept, `لوفر ${dim}`, `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${cMain}" stroke="#0f172a" stroke-width="3"/>${slats}`, isGrey ? 'GREY' : 'BLACK');
+  }
+
+  if (/^MC-(8|9|10|11|12)$/.test(uid)) {
+    const mm = (name.match(/\d+/) || ['25'])[0];
+    const th = Math.min(48, Math.max(20, Number(mm) * 0.72));
+    return wrapProductSvg(dept, `PPR ${mm} ملم`, `
+      <rect x="34" y="${110 - th / 2}" width="160" height="${th}" rx="4" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+      <ellipse cx="192" cy="110" rx="${(th * 0.34).toFixed(1)}" ry="${(th / 2).toFixed(1)}" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
+      <ellipse cx="192" cy="110" rx="${(th * 0.2).toFixed(1)}" ry="${(th * 0.28).toFixed(1)}" fill="#052e16"/>`, 'PPR');
+  }
+
+  if (/^MC-(13|14|15|16)$/.test(uid)) {
+    const inch = (name.match(/\d+/) || ['2'])[0];
+    const th = Math.min(54, Math.max(22, Number(inch) * 12));
+    return wrapProductSvg(dept, `PVC ${inch} انج`, `
+      <rect x="34" y="${110 - th / 2}" width="146" height="${th}" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+      <rect x="168" y="${110 - th / 2 - 5}" width="32" height="${th + 10}" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+      <ellipse cx="200" cy="110" rx="8" ry="${(th / 2 + 5).toFixed(1)}" fill="#475569"/>`, 'PVC');
+  }
+
+  if (/^MC-(17|18|19)$/.test(uid)) {
+    const lbl = uid === 'MC-17' ? 'مروحة مطبخ' : (uid === 'MC-18' ? 'حمام 125mm' : 'حمام 100mm');
+    return wrapProductSvg(dept, lbl, `
+      <rect x="52" y="44" width="136" height="132" rx="18" fill="#ffffff" stroke="#64748b" stroke-width="4"/>
+      <circle cx="120" cy="110" r="46" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+      <path d="M120 110 C102 68 142 62 120 110 C162 94 166 134 120 110 C138 152 98 158 120 110 C78 126 74 86 120 110" fill="#475569"/>
+      <circle cx="120" cy="110" r="10" fill="#1e293b"/>`, 'FAN');
+  }
+
+  if (/^MC-(2[0-8]|3[45])$/.test(uid)) {
+    const lbl = name.replace(/HANSGROH/i, '').replace(/VITRA/i, '').trim().slice(0, 16) || 'صحيات';
+    if (uid === 'MC-28') return wrapProductSvg(dept, 'راس دوش', `
+      <rect x="114" y="38" width="12" height="32" fill="#64748b"/>
+      <rect x="52" y="68" width="136" height="18" rx="9" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+      <path d="M76 96 L70 156 M102 96 L100 160 M120 96 L120 164 M138 96 L140 160 M164 96 L170 156" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10,8" stroke-linecap="round"/>`, 'HANSGROH');
+    if (uid === 'MC-21') return wrapProductSvg(dept, 'خلاط مغسلة', `
+      <rect x="76" y="138" width="44" height="22" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+      <path d="M98 138 L98 76 Q98 56 128 60 L166 66 Q178 68 178 88" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round"/>
+      <line x1="98" y1="68" x2="122" y2="52" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+      <path d="M178 102 C170 120 168 132 178 140 C188 132 186 120 178 102 Z" fill="#0284c7"/>`, 'HANSGROH');
+    if (uid === 'MC-22') return wrapProductSvg(dept, 'كلي تراب مغسلة', `
+      <path d="M94 52 L94 128 Q94 156 124 156 Q154 156 154 124 L154 110 L182 110" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="80" y="46" width="28" height="14" rx="3" fill="#475569"/>
+      <rect x="176" y="96" width="14" height="28" rx="3" fill="#475569"/>`, 'HANSGROH');
+    if (uid === 'MC-23') return wrapProductSvg(dept, 'توصالة ستيل', `
+      <path d="M56 124 C56 62 184 62 184 124" fill="none" stroke="#cbd5e1" stroke-width="14" stroke-dasharray="6,4"/>
+      <path d="M56 124 C56 62 184 62 184 124" fill="none" stroke="#475569" stroke-width="3"/>
+      <rect x="44" y="122" width="24" height="18" rx="3" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+      <rect x="172" y="122" width="24" height="18" rx="3" fill="#64748b" stroke="#1e293b" stroke-width="2"/>`, 'HANSGROH');
+    if (uid === 'MC-27' || uid === 'MC-34') return wrapProductSvg(dept, 'قفل زاوية', `
+      <rect x="64" y="96" width="66" height="28" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+      <rect x="108" y="66" width="28" height="58" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+      <circle cx="152" cy="110" r="18" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+      <line x1="152" y1="92" x2="152" y2="128" stroke="#e2e8f0" stroke-width="5"/>`, u.includes('VITRA') ? 'VITRA' : 'HANSGROH');
+    if (uid === 'MC-35') return wrapProductSvg(dept, 'يدة شطاف', `
+      <path d="M96 154 L106 86 Q108 68 128 68 L156 68 L156 88 L128 88 L122 154 Z" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+      <rect x="116" y="96" width="14" height="24" rx="4" fill="#1e293b"/>`, 'VITRA');
+    if (uid === 'MC-26') return wrapProductSvg(dept, 'بطارية دوش', `
+      <rect x="50" y="92" width="140" height="36" rx="14" fill="#cbd5e1" stroke="#334155" stroke-width="3.5"/>
+      <circle cx="80" cy="110" r="12" fill="#dc2626"/>
+      <circle cx="160" cy="110" r="12" fill="#2563eb"/>
+      <rect x="112" y="68" width="16" height="28" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>`, 'HANSGROH');
+    if (uid === 'MC-24' || uid === 'MC-25') return wrapProductSvg(dept, lbl, `
+      <rect x="64" y="56" width="112" height="108" rx="16" fill="#e2e8f0" stroke="#334155" stroke-width="3.5"/>
+      <circle cx="120" cy="110" r="32" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+      <rect x="110" y="98" width="44" height="12" rx="6" fill="#1e293b"/>
+      <circle cx="120" cy="110" r="10" fill="#475569"/>`, 'HANSGROH');
+    return wrapProductSvg(dept, lbl, `
+      <path d="M62 126 Q98 62 162 66" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round"/>
+      <circle cx="164" cy="70" r="24" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+      <circle cx="164" cy="70" r="10" fill="#475569"/>
+      <rect x="64" y="138" width="112" height="16" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>`, 'HANSGROH');
+  }
+
+  if (/^MC-(29|30|31|32|33|36|37|59)$/.test(uid)) {
+    if (uid === 'MC-59') return wrapProductSvg(dept, 'فلاش تانك', `
+      <rect x="68" y="38" width="104" height="138" rx="6" fill="none" stroke="#2563eb" stroke-width="8"/>
+      <rect x="82" y="52" width="76" height="62" rx="8" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="3"/>
+      <rect x="108" y="128" width="24" height="44" rx="4" fill="#94a3b8"/>`, 'VITRA');
+    if (uid === 'MC-36') return wrapProductSvg(dept, 'كبسة غربي', `
+      <rect x="52" y="64" width="136" height="90" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="3.5"/>
+      <circle cx="96" cy="109" r="24" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+      <circle cx="148" cy="109" r="16" fill="#ffffff" stroke="#64748b" stroke-width="3"/>`, 'VITRA');
+    if (/MC-(31|32|33)/.test(uid)) return wrapProductSvg(dept, name.includes('45') ? 'مغسلة 45 لوندري' : (name.includes('50') ? 'مغسلة 50' : 'مغسلة 55'), `
+      <rect x="54" y="84" width="132" height="22" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3.5"/>
+      <path d="M64 106 L74 148 Q120 162 166 148 L176 106 Z" fill="#f8fafc" stroke="#475569" stroke-width="3.5"/>
+      <circle cx="120" cy="72" r="7" fill="#94a3b8"/>`, 'VITRA');
+    if (uid === 'MC-37') return wrapProductSvg(dept, 'غطاء مقعد غربي', `
+      <ellipse cx="120" cy="110" rx="58" ry="64" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+      <ellipse cx="120" cy="112" rx="32" ry="38" fill="#dce9f4" stroke="#64748b" stroke-width="3"/>
+      <rect x="92" y="160" width="56" height="10" rx="4" fill="#94a3b8"/>`, 'VITRA');
+    return wrapProductSvg(dept, uid === 'MC-29' ? 'غربي تعليك' : 'VITRA غربي', `
+      ${uid === 'MC-30' ? '<rect x="58" y="44" width="44" height="62" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3.5"/>' : ''}
+      <path d="M74 104 L172 104 Q168 148 124 152 L82 152 Q70 132 74 104 Z" fill="#ffffff" stroke="#475569" stroke-width="3.5"/>
+      <rect x="94" y="150" width="48" height="24" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>`, 'VITRA');
+  }
+
+  if (/^MC-(38|39|40|41|42|43)$/.test(uid)) {
+    const dim = (name.match(/\d+\*\d+/) || [''])[0].replace('*', '×');
+    if (uid === 'MC-38' || uid === 'MC-43') return wrapProductSvg(dept, uid === 'MC-43' ? 'كتر ساقية 1م' : 'شاور درين', `
+      <rect x="28" y="92" width="184" height="36" rx="6" fill="#94a3b8" stroke="#1e293b" stroke-width="3.5"/>
+      <line x1="44" y1="100" x2="196" y2="100" stroke="#1e293b" stroke-width="4" stroke-dasharray="14,8"/>
+      <line x1="44" y1="120" x2="196" y2="120" stroke="#1e293b" stroke-width="4" stroke-dasharray="14,8"/>`, 'DRAIN');
+    return wrapProductSvg(dept, dim ? `منهول ${dim}` : 'فلور درين', `
+      <rect x="52" y="44" width="136" height="132" rx="10" fill="#cbd5e1" stroke="#334155" stroke-width="4"/>
+      <rect x="68" y="60" width="104" height="100" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
+      <line x1="84" y1="84" x2="156" y2="84" stroke="#334155" stroke-width="5"/>
+      <line x1="84" y1="110" x2="156" y2="110" stroke="#334155" stroke-width="5"/>
+      <line x1="84" y1="136" x2="156" y2="136" stroke="#334155" stroke-width="5"/>`, uid === 'MC-39' ? 'FLOOR DRAIN' : 'GALVANIZED');
+  }
+
+  if (/^MC-(4[4-9]|5[0-8])$/.test(uid)) {
+    const d = drawDolapCabinet(name);
+    return wrapProductSvg(dept, d.badge, d.svg, 'DOLAP');
+  }
+
+  if (uid === 'MC-60') return wrapProductSvg(dept, 'خزان 1000 لتر', `
+    <rect x="96" y="34" width="48" height="16" rx="4" fill="#18181b"/>
+    <rect x="56" y="48" width="128" height="126" rx="22" fill="#f8fafc" stroke="#64748b" stroke-width="3.5"/>
+    <line x1="58" y1="84" x2="182" y2="84" stroke="#cbd5e1" stroke-width="5"/>
+    <line x1="58" y1="118" x2="182" y2="118" stroke="#cbd5e1" stroke-width="5"/>
+    <line x1="58" y1="150" x2="182" y2="150" stroke="#cbd5e1" stroke-width="5"/>
+    <text x="120" y="109" text-anchor="middle" font-size="22" font-weight="800" fill="#0284c7">1000L</text>`, 'TANK');
+
+  // ---- CIVIL (67 items: CV-1 .. CV-67) ----
+  if (/^CV-[1-7]$/.test(uid)) {
+    const mm = (name.match(/\d+/) || ['60'])[0];
+    const isIron = uid === 'CV-5';
+    return wrapProductSvg(dept, `${isIron ? 'حديد' : 'سيراميك'} ${mm}mm`, `
+      <circle cx="120" cy="108" r="56" fill="${isIron ? '#475569' : '#ea580c'}" stroke="#1e293b" stroke-width="4"/>
+      <circle cx="120" cy="108" r="34" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+      <rect x="112" y="100" width="16" height="16" fill="#334155"/>`, isIron ? 'IRON' : 'CERAMIC');
+  }
+
+  if (uid === 'CV-8') return wrapProductSvg(dept, 'يدة مرشة', `
+    <path d="M56 144 L108 104 L148 112 L134 128 L108 124 L68 156 Z" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+    <rect x="144" y="100" width="44" height="18" rx="6" fill="#334155"/>
+    <path d="M192 98 L210 86 M194 109 L214 109 M192 120 L210 132" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>`, 'SPRAY');
+
+  if (uid === 'CV-9') return wrapProductSvg(dept, 'صيدلية', `
+    <rect x="48" y="60" width="144" height="106" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="4"/>
+    <rect x="94" y="42" width="52" height="18" rx="6" fill="none" stroke="#475569" stroke-width="5"/>
+    <rect x="108" y="80" width="24" height="66" rx="4" fill="#dc2626"/>
+    <rect x="87" y="101" width="66" height="24" rx="4" fill="#dc2626"/>`, 'FIRST AID');
+
+  if (uid === 'CV-10') return wrapProductSvg(dept, 'حنفية ترمز', `
+    <rect x="52" y="96" width="96" height="26" rx="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+    <rect x="136" y="102" width="22" height="46" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+    <rect x="86" y="66" width="18" height="32" rx="4" fill="#334155"/>
+    <rect x="70" y="60" width="50" height="14" rx="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>`, 'TAP');
+
+  if (/^CV-(11|12|13|14)$/.test(uid)) {
+    const dim = (name.match(/\d+\*\d+/) || ['210*10'])[0].replace('*', '×');
+    const w = dim.endsWith('16') ? 22 : (dim.endsWith('14') ? 19 : (dim.endsWith('10') ? 15 : 11));
+    return wrapProductSvg(dept, `هلتي ${dim}`, `
+      <rect x="${(120 - w / 2).toFixed(1)}" y="44" width="${w}" height="122" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M${(120 - w / 2).toFixed(1)} 72 L${(120 + w / 2).toFixed(1)} 86 M${(120 - w / 2).toFixed(1)} 102 L${(120 + w / 2).toFixed(1)} 116 M${(120 - w / 2).toFixed(1)} 132 L${(120 + w / 2).toFixed(1)} 146" stroke="#e2e8f0" stroke-width="4"/>
+      <polygon points="${(120 - w / 2).toFixed(1)},46 120,30 ${(120 + w / 2).toFixed(1)},46" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>`, 'SDS-PLUS');
+  }
+
+  if (uid === 'CV-15') return wrapProductSvg(dept, 'تقسيم شجرة', `
+    <rect x="52" y="88" width="136" height="44" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="3.5"/>
+    <circle cx="80" cy="110" r="10" fill="#1e293b"/>
+    <circle cx="120" cy="110" r="10" fill="#1e293b"/>
+    <circle cx="160" cy="110" r="10" fill="#1e293b"/>
+    <rect x="172" y="132" width="10" height="32" rx="4" fill="#334155"/>`, 'POWER STRIP');
+
+  if (uid === 'CV-16') return wrapProductSvg(dept, 'فيشة كهرباء', `
+    <rect x="84" y="66" width="72" height="62" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+    <rect x="100" y="128" width="12" height="30" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+    <rect x="128" y="128" width="12" height="30" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+    <rect x="114" y="42" width="12" height="26" rx="4" fill="#475569"/>`, 'PLUG');
+
+  if (uid === 'CV-17') return wrapProductSvg(dept, 'شفرة تنظيف 2 انج', `
+    <polygon points="74,56 166,56 142,110 98,110" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+    <rect x="106" y="110" width="28" height="62" rx="10" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>`, 'SCRAPER');
+
+  if (uid === 'CV-18') return wrapProductSvg(dept, 'جمجة', `
+    <path d="M54 96 L186 96 L166 154 L74 154 Z" fill="#cbd5e1" stroke="#334155" stroke-width="3.5"/>
+    <path d="M92 96 L92 64 Q120 44 148 64 L148 96" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>`, 'BUCKET');
+
+  if (uid === 'CV-19') return wrapProductSvg(dept, 'مالج لبخ', `
+    <rect x="52" y="124" width="136" height="18" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+    <path d="M92 124 L92 90 L148 90 L148 124" fill="none" stroke="#475569" stroke-width="7"/>
+    <rect x="86" y="76" width="68" height="20" rx="8" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>`, 'TROWEL');
+
+  if (/^CV-(20|21|33|34)$/.test(uid)) {
+    const isSponge = uid === 'CV-33' || uid === 'CV-34';
+    const isBig = uid === 'CV-21' || uid === 'CV-33';
+    const w = isBig ? 118 : 78;
+    return wrapProductSvg(dept, isSponge ? (isBig ? 'اسفنج كبير' : 'اسفنج صغير') : (isBig ? 'رولة كبير' : 'رولة صغير'), `
+      <rect x="${120 - w / 2}" y="52" width="${w}" height="44" rx="14" fill="${isSponge ? '#facc15' : '#ffffff'}" stroke="${isSponge ? '#ca8a04' : '#64748b'}" stroke-width="3.5"/>
+      <path d="M${120 + w / 2} 74 L${120 + w / 2 + 16} 74 L${120 + w / 2 + 16} 114 L120 114 L120 144" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+      <rect x="110" y="138" width="20" height="40" rx="8" fill="#1e293b"/>`, 'ROLLER');
+  }
+
+  if (uid === 'CV-22' || uid === 'CV-23') {
+    const big = uid === 'CV-23';
+    return wrapProductSvg(dept, big ? 'ماسكة جام توتل' : 'ماسكة ثنائية', `
+      <circle cx="80" cy="116" r="${big ? 34 : 26}" fill="${big ? '#0d9488' : '#2563eb'}" stroke="#1e293b" stroke-width="3.5"/>
+      <circle cx="160" cy="116" r="${big ? 34 : 26}" fill="${big ? '#0d9488' : '#2563eb'}" stroke="#1e293b" stroke-width="3.5"/>
+      <rect x="76" y="72" width="88" height="20" rx="8" fill="#1e293b"/>`, 'SUCTION');
+  }
+
+  if (uid === 'CV-24') return wrapProductSvg(dept, 'مسدس سليكون', `
+    <rect x="46" y="74" width="114" height="26" rx="6" fill="#ea580c" stroke="#7c2d12" stroke-width="3"/>
+    <rect x="158" y="82" width="38" height="10" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <path d="M68 100 L56 158 L76 158 L88 100 Z" fill="#1e293b"/>
+    <path d="M98 100 L108 148 L122 146 L112 100 Z" fill="#475569"/>`, 'CAULK GUN');
+
+  if (uid === 'CV-25') return wrapProductSvg(dept, 'كف سلكون', `
+    <path d="M84 166 L84 102 Q84 92 92 92 L92 66 Q92 56 102 56 Q110 56 110 66 L110 88 L112 50 Q112 40 122 40 Q130 40 130 50 L130 88 L134 56 Q134 46 144 46 Q152 46 152 56 L152 96 L166 86 Q174 82 178 92 L156 132 L152 166 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3.5"/>
+    <rect x="86" y="144" width="66" height="22" rx="4" fill="#facc15" stroke="#a16207" stroke-width="2"/>`, 'GLOVES');
+
+  if (uid === 'CV-26') return wrapProductSvg(dept, 'كتر موس', `
+    <polygon points="154,54 186,44 176,78" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+    <path d="M62 152 L152 62 L172 82 L82 172 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+    <rect x="96" y="106" width="24" height="12" rx="4" transform="rotate(-45 108 112)" fill="#1e293b"/>`, 'CUTTER');
+
+  if (uid === 'CV-27') return wrapProductSvg(dept, 'لاصق حار بارد', `
+    <rect x="64" y="66" width="46" height="92" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+    <rect x="130" y="66" width="46" height="92" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+    <rect x="74" y="48" width="26" height="18" rx="4" fill="#1e293b"/>
+    <rect x="140" y="48" width="26" height="18" rx="4" fill="#1e293b"/>
+    <text x="87" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">A</text>
+    <text x="153" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">B</text>`, 'EPOXY');
+
+  if (/^CV-(28|29|30|31|32)$/.test(uid)) {
+    const mm = (name.match(/\d+/) || ['115'])[0];
+    const fill = uid === 'CV-28' ? '#27272a' : (uid <= 'CV-30' ? '#2563eb' : '#0d9488');
+    const rim = uid === 'CV-28' ? '#f59e0b' : (uid <= 'CV-30' ? '#facc15' : '#fde047');
+    return wrapProductSvg(dept, `${mm}mm`, `
+      <circle cx="120" cy="108" r="${mm === '180' ? 66 : 54}" fill="${fill}" stroke="${rim}" stroke-width="8" stroke-dasharray="${uid === 'CV-28' ? '0' : '16,8'}"/>
+      <circle cx="120" cy="108" r="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>
+      <circle cx="120" cy="108" r="8" fill="#f8fafc"/>`, 'DISC');
+  }
+
+  if (uid === 'CV-35' || uid === 'CV-36') {
+    const isOrange = uid === 'CV-35';
+    return wrapProductSvg(dept, isOrange ? 'جكن واير برتقالي' : 'جكن واير سيم', `
+      <rect x="44" y="96" width="152" height="22" rx="10" fill="${isOrange ? '#ea580c' : '#64748b'}" stroke="#1e293b" stroke-width="3"/>
+      <path d="M120 76 L158 76 Q170 76 170 88 L170 96 L70 96 L70 88 Q70 76 82 76 Z" fill="${isOrange ? '#f97316' : '#94a3b8'}" stroke="#1e293b" stroke-width="2.5"/>
+      <circle cx="120" cy="134" r="16" fill="none" stroke="#1e293b" stroke-width="5"/>`, 'WIRE TIE');
+  }
+
+  if (uid === 'CV-37') return wrapProductSvg(dept, 'وتر ستوب 250', `
+    <rect x="34" y="88" width="172" height="44" rx="4" fill="#0d9488" stroke="#115e59" stroke-width="3"/>
+    <circle cx="120" cy="110" r="18" fill="#0f766e" stroke="#115e59" stroke-width="3"/>
+    <line x1="56" y1="88" x2="56" y2="132" stroke="#115e59" stroke-width="5"/>
+    <line x1="80" y1="88" x2="80" y2="132" stroke="#115e59" stroke-width="5"/>
+    <line x1="160" y1="88" x2="160" y2="132" stroke="#115e59" stroke-width="5"/>
+    <line x1="184" y1="88" x2="184" y2="132" stroke="#115e59" stroke-width="5"/>`, '250MM');
+
+  if (uid === 'CV-38') return wrapProductSvg(dept, 'واير لحام 2.5mm', `
+    <line x1="54" y1="158" x2="180" y2="54" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+    <line x1="70" y1="164" x2="192" y2="64" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+    <line x1="86" y1="170" x2="202" y2="76" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="182" cy="52" r="5" fill="#d97706"/>`, 'WELDING');
+
+  if (uid === 'CV-40' || uid === 'CV-45' || uid === 'CV-56' || uid === 'CV-57') {
+    const map = {
+      'CV-40': { col: '#0284c7', lbl: 'ثنر 3 لتر', code: 'THINNER' },
+      'CV-45': { col: '#16a34a', lbl: 'مادة SBR', code: 'SBR' },
+      'CV-56': { col: '#d97706', lbl: 'مخشن', code: 'PRIMER' },
+      'CV-57': { col: '#7c3aed', lbl: 'مادة 740', code: '740' }
+    }[uid];
+    return wrapProductSvg(dept, map.lbl, `
+      <rect x="64" y="64" width="112" height="110" rx="14" fill="${map.col}" stroke="#1e293b" stroke-width="3.5"/>
+      <rect x="86" y="42" width="38" height="22" rx="4" fill="#1e293b"/>
+      <rect x="134" y="48" width="28" height="16" rx="6" fill="none" stroke="#1e293b" stroke-width="5"/>
+      <rect x="78" y="92" width="84" height="54" rx="6" fill="#ffffff"/>
+      <text x="120" y="125" text-anchor="middle" font-size="16" font-weight="800" fill="${map.col}">${map.code}</text>`, 'CHEM');
+  }
+
+  if (uid === 'CV-41') return wrapProductSvg(dept, 'فوم حشو', `
+    <rect x="88" y="64" width="64" height="110" rx="14" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>
+    <rect x="102" y="42" width="36" height="22" rx="4" fill="#1e293b"/>
+    <path d="M126 48 Q166 36 184 62" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+    <rect x="96" y="102" width="48" height="38" rx="4" fill="#1e293b"/>
+    <text x="120" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">FOAM</text>`, 'PU FOAM');
+
+  if (uid === 'CV-42' || uid === 'CV-43') {
+    const isClear = uid === 'CV-43';
+    return wrapProductSvg(dept, isClear ? 'تيب شفاف' : 'تيب ورقي', `
+      <circle cx="120" cy="108" r="56" fill="${isClear ? 'rgba(226,232,240,0.85)' : '#fef3c7'}" stroke="${isClear ? '#94a3b8' : '#d97706'}" stroke-width="4"/>
+      <circle cx="120" cy="108" r="26" fill="#a16207" opacity="0.4" stroke="#78350f" stroke-width="2.5"/>`, 'TAPE');
+  }
+
+  if (uid === 'CV-44') return wrapProductSvg(dept, 'صليب سيراميك 3mm', `
+    <rect x="106" y="48" width="28" height="124" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="3.5"/>
+    <rect x="58" y="96" width="124" height="28" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="3.5"/>`, '3MM');
+
+  if (uid === 'CV-46' || uid === 'CV-47') {
+    const isRed = uid === 'CV-46';
+    return wrapProductSvg(dept, 'ستن أولجي 25كغم', `
+      <rect x="64" y="42" width="112" height="134" rx="14" fill="${isRed ? '#dc2626' : '#7c3aed'}" stroke="#1e293b" stroke-width="3.5"/>
+      <rect x="74" y="72" width="92" height="62" rx="6" fill="#ffffff"/>
+      <text x="120" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">25 kg</text>
+      <text x="120" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="${isRed ? '#dc2626' : '#7c3aed'}">SATEN</text>`, isRed ? 'RED' : 'PURPLE');
+  }
+
+  if (/^CV-(48|49|50|51|52|53|55)$/.test(uid)) {
+    const fill = uid === 'CV-52' ? '#d97706' : (uid === 'CV-48' ? '#18181b' : (uid === 'CV-51' ? '#e2e8f0' : (uid === 'CV-55' ? '#ffffff' : (uid === 'CV-53' ? '#bae6fd' : '#94a3b8'))));
+    return wrapProductSvg(dept, name.slice(0, 14), `
+      <polygon points="48,132 104,54 192,54 136,132" fill="${fill}" stroke="#334155" stroke-width="3"/>
+      <polygon points="48,144 104,66 192,66 136,144" fill="${fill}" opacity="0.88" stroke="#334155" stroke-width="3"/>
+      <polygon points="48,156 104,78 192,78 136,156" fill="${fill}" stroke="#334155" stroke-width="3"/>`, 'DRYWALL');
+  }
+
+  if (/^CV-(54|67)$/.test(uid)) {
+    const isBlue = uid === 'CV-67';
+    return wrapProductSvg(dept, isBlue ? 'برودكشن أزرق' : 'برودكشن أسود', `
+      <ellipse cx="120" cy="70" rx="52" ry="18" fill="${isBlue ? '#1d4ed8' : '#27272a'}" stroke="#0f172a" stroke-width="3"/>
+      <rect x="68" y="70" width="104" height="86" fill="${isBlue ? '#2563eb' : '#18181b'}" stroke="#0f172a" stroke-width="3"/>
+      <ellipse cx="120" cy="156" rx="52" ry="18" fill="${isBlue ? '#3b82f6' : '#3f3f46'}" stroke="#0f172a" stroke-width="3"/>`, 'PROTECTION');
+  }
+
+  if (/^CV-(58|59)$/.test(uid)) {
+    const sz = uid === 'CV-58' ? '2.5' : '5';
+    return wrapProductSvg(dept, `سبيسر كرسي ${sz}`, `
+      <path d="M74 156 L96 76 L144 76 L166 156" fill="none" stroke="#475569" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M90 112 L150 112" stroke="#1e293b" stroke-width="8"/>
+      <circle cx="120" cy="72" r="14" fill="#ea580c"/>`, 'CHAIR');
+  }
+
+  if (/^CV-(60|61|62)$/.test(uid)) {
+    const sz = uid === 'CV-60' ? '4' : (uid === 'CV-61' ? '5' : '2.5');
+    return wrapProductSvg(dept, `سبيسر دائري ${sz}`, `
+      <circle cx="120" cy="108" r="56" fill="none" stroke="#475569" stroke-width="16" stroke-dasharray="18,12"/>
+      <circle cx="120" cy="108" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
+      <line x1="66" y1="108" x2="174" y2="108" stroke="#64748b" stroke-width="5"/>
+      <line x1="120" y1="54" x2="120" y2="162" stroke="#64748b" stroke-width="5"/>`, 'WHEEL');
+  }
+
+  if (/^CV-(63|64|65|66)$/.test(uid)) {
+    const dim = (name.match(/\d+[xX]\d+/) || ['190X85'])[0].toUpperCase().replace('X', '×');
+    const w = dim.endsWith('20') ? 46 : (dim.endsWith('55') ? 82 : 112);
+    return wrapProductSvg(dept, `كابينة ${dim}`, `
+      <rect x="${120 - w / 2}" y="38" width="${w}" height="140" rx="8" fill="#64748b" stroke="#1e293b" stroke-width="3.5"/>
+      <rect x="${120 - w / 2 + 10}" y="58" width="${w - 20}" height="32" rx="4" fill="#1e293b"/>
+      <circle cx="${120 + w / 2 - 14}" cy="116" r="4" fill="#fde68a"/>`, 'CABINET');
+  }
+
+  const p = getWirePalette(name);
+  return wrapProductSvg(dept, name.slice(0, 16), `
+    <rect x="68" y="54" width="104" height="104" rx="18" fill="${p.main}" stroke="#1e293b" stroke-width="3.5"/>
+    <rect x="82" y="68" width="76" height="76" rx="12" fill="rgba(255,255,255,0.9)"/>
+    <text x="120" y="114" text-anchor="middle" font-size="14" font-weight="800" fill="#14213d">${escSvg(uid || dept.toUpperCase())}</text>`, dept.toUpperCase());
+}
+
+const INITIAL_BY_UID_MAP = new Map(INITIAL_ITEMS.map(x => [x.uid, x]));
+const INITIAL_BY_DEPT_NAME_MAP = new Map(INITIAL_ITEMS.map(x => [`${x.dept}::${x.name}`, x]));
+
+function getBuiltInMatch(it) {
+  if (!it) return null;
+  if (INITIAL_BY_UID_MAP.has(it.uid)) return INITIAL_BY_UID_MAP.get(it.uid);
+  return INITIAL_BY_DEPT_NAME_MAP.get(`${it.dept || 'elec'}::${it.name || ''}`) || null;
+}
+
+function hasDefaultItemImage(it) {
+  return Boolean(getBuiltInMatch(it));
+}
+
+function getDefaultItemImageDataUrl(it) {
+  const matched = getBuiltInMatch(it);
+  if (!matched) return null;
+  if (!defaultItemImageCache.has(matched.uid)) {
+    defaultItemImageCache.set(matched.uid, buildDefaultItemSvg(matched));
+  }
+  return defaultItemImageCache.get(matched.uid);
+}
+
+
+function showAppToast(msg, type = 'success', duration = 3400) {
+  const kind = type === 'success' ? 'ok' : (type === 'error' ? 'err' : (type === 'warn' ? 'warn' : 'info'));
+  showToast(msg, kind, duration);
+}
+
+function renderItemThumbSlotHtml(it, slotClass = 'tbl-slot') {
+  const defSvg = getDefaultItemImageDataUrl(it);
+  const safeUid = escapeHtml(it.uid);
+  const safeName = escapeHtml(it.name);
+  const realDot = it.hasImage ? '<span class="thumb-real-dot" title="صورة حقيقية مرفوعة"></span>' : '';
+  let innerHtml = '';
+  let noImgCls = '';
+  let titleText = '';
+
+  if (it.hasImage) {
+    const startSrc = defSvg || TRANSPARENT_PX;
+    innerHtml = `<img class="is-loading" src="${startSrc}" data-media-uid="${safeUid}" data-media-ts="${Number(it.imgUpdatedAt) || 0}" alt="${safeName}">`;
+    titleText = 'صورة حقيقية — اضغط للتكبير أو اسحب صورة جديدة من جهازك لاستبدالها';
+  } else if (defSvg) {
+    innerHtml = `<img src="${defSvg}" alt="${safeName}">`;
+    titleText = 'صورة توضيحية — اضغط للتكبير أو اسحب صورة حقيقية من جهازك لاستبدالها';
+  } else {
+    innerHtml = '📷';
+    noImgCls = ' no-img';
+    titleText = 'بدون صورة — اضغط أو اسحب وأفلت صورة هنا لإضافتها للمادة';
+  }
+  return `<button type="button" class="item-thumb-slot ${slotClass}${noImgCls}" onclick="openImageLightbox('${safeUid}')" ondragover="onThumbDragOver(event,this)" ondragleave="onThumbDragLeave(event,this)" ondrop="onThumbDrop(event,this,'${safeUid}')" title="${escapeHtml(titleText)}">${innerHtml}${realDot}</button>`;
+}
+
+/* ---- External Drag & Drop + Clipboard Paste Helpers ---- */
+async function extractDroppedImageFile(dt) {
+  if (!dt) return null;
+  if (dt.files && dt.files.length > 0) {
+    for (const f of dt.files) {
+      if (f.type && f.type.startsWith('image/')) return { file: f };
+      if (/\.(png|jpe?g|jfif|webp|gif|bmp|svg|heic|heif|avif)$/i.test(f.name || '')) return { file: f };
+    }
+  }
+  if (dt.items && dt.items.length > 0) {
+    for (const item of dt.items) {
+      if (item.kind === 'file') {
+        const f = item.getAsFile();
+        if (f && ((f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|jfif|webp|gif|bmp|svg|heic|heif|avif)$/i.test(f.name || ''))) {
+          return { file: f };
+        }
+      }
+    }
+  }
+  let imgUrl = '';
+  const htmlStr = dt.getData ? dt.getData('text/html') : '';
+  if (htmlStr) {
+    const m = htmlStr.match(/<img[^>]+src=["']([^"']+)["']/i);
+    if (m) imgUrl = m[1].replace(/&amp;/g, '&');
+  }
+  if (!imgUrl && dt.getData) {
+    const uri = (dt.getData('text/uri-list') || '').split(/\r?\n/).find(l => l && !l.startsWith('#'));
+    if (uri) imgUrl = uri.trim();
+  }
+  if (imgUrl) {
+    if (imgUrl.startsWith('data:image/')) {
+      try {
+        const blob = dataUrlToBlob(imgUrl, 'image/png');
+        if (blob) return { file: new File([blob], 'dropped-image.png', { type: blob.type || 'image/png' }) };
+      } catch (_) {}
+    } else if (/^https?:\/\//i.test(imgUrl)) {
+      try {
+        const res = await fetch(imgUrl, { mode: 'cors' });
+        if (!res.ok) throw new Error('HTTP');
+        const blob = await res.blob();
+        if (blob.type.startsWith('image/')) {
+          return { file: new File([blob], 'web-image.jpg', { type: blob.type }) };
+        }
+      } catch (_) {
+        return { error: 'cors' };
+      }
+    }
+  }
+  return null;
+}
+
+async function applyImageFileToModal(result, mode) {
+  if (!result) return;
+  if (result.error === 'cors') {
+    return showAppToast('⚠️ تعذر سحب الصورة مباشرة من ذلك الموقع — احفظها على جهازك ثم اسحبها هنا.', 'warn', 4500);
+  }
+  const file = result.file;
+  if (!file) return;
+  try {
+    const { dataUrl, size } = await compressImageFileToDataUrl(file, 480, 0.74);
+    const previewEl = document.getElementById(mode === 'new' ? 'newItemImgPreview' : 'editItemImgPreview');
+    const hintEl = document.getElementById(mode === 'new' ? 'newItemImgHint' : 'editItemImgHint');
+    const clearBtn = document.getElementById(mode === 'new' ? 'newItemImgClearBtn' : 'editItemImgClearBtn');
+    if (mode === 'new') {
+      pendingNewItemImage = { dataUrl, size, changed: true };
+    } else {
+      pendingEditItemImage = { dataUrl, size, remove: false, changed: true };
+    }
+    if (previewEl) previewEl.innerHTML = `<img src="${dataUrl}" alt="معاينة الصورة">`;
+    if (hintEl) hintEl.textContent = `تم تجهيز الصورة (${formatFileSize(size)} بعد الضغط التلقائي) ✅`;
+    if (clearBtn) clearBtn.style.display = 'inline-flex';
+    showAppToast(`✅ تم تجهيز الصورة (${formatFileSize(size)})`, 'success');
+  } catch (err) {
+    showAppToast('❌ ' + (err && err.message ? err.message : 'فشل معالجة الصورة.'), 'error');
+  }
+}
+
+async function applyImageFileToItemUid(result, uid) {
+  if (!result) return;
+  if (result.error === 'cors') {
+    return showAppToast('⚠️ الموقع الخارجي يمنع السحب المباشر — احفظ الصورة بجهازك ثم أفلتها هنا.', 'warn', 4500);
+  }
+  const file = result.file;
+  if (!file) return;
+  const it = items.find(x => x.uid === uid);
+  if (!it) return;
+  if (!canEditDept(it.dept)) {
+    return showAppToast('⛔ ليس لديك صلاحية تعديل صور هذا القسم.', 'error');
+  }
+  try {
+    showAppToast(`⏳ جاري ضغط ورفع صورة "${it.name}"...`, 'info', 2200);
+    const { dataUrl, size } = await compressImageFileToDataUrl(file, 480, 0.74);
+    const ts = Date.now();
+    const ok = await MediaStore.saveItemImage(it.uid, dataUrl, ts);
+    it.hasImage = true;
+    it.imgUpdatedAt = ts;
+    saveAll(true);
+    renderTable();
+    if (activeLightboxUid === it.uid && document.getElementById('imageLightboxModal')?.classList.contains('open')) {
+      const dMeta = DEPT_META[it.dept] || DEPT_META.elec;
+      const pTxt = Number(it.price) > 0 ? formatIQD(it.price) : 'غير محدد';
+      updateLightboxDisplay(
+        it.name,
+        `${dMeta.icon} ${dMeta.short} • الرصيد: ${Number(it.qty).toLocaleString('en-US')} ${it.unit || 'عدد'} • السعر: ${pTxt} • ✅ صورة حقيقية محفوظة (${formatFileSize(size)})`,
+        dataUrl,
+        it.uid
+      );
+    }
+    showAppToast(
+      ok ? `✅ تم تحديث صورة "${it.name}" وحفظها أونلاين` : `⚠️ تم حفظ صورة "${it.name}" محلياً وستُرفع عند عودة الاتصال`,
+      ok ? 'success' : 'warn'
+    );
+  } catch (err) {
+    showAppToast('❌ ' + (err && err.message ? err.message : 'فشل رفع الصورة.'), 'error');
+  }
+}
+
+async function handleLightboxDirectFileSelect(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = '';
+  if (!file || !activeLightboxUid) return;
+  await applyImageFileToItemUid({ file }, activeLightboxUid);
+}
+
+async function resetItemToDefaultImage(uid) {
+  const it = items.find(x => x.uid === uid);
+  if (!it || !it.hasImage) return;
+  if (!canEditDept(it.dept)) return showAppToast('⛔ ليس لديك صلاحية حذف صور هذا القسم.', 'error');
+  if (!confirm(`هل تريد حذف الصورة الحقيقية لـ "${it.name}" والعودة للصورة التوضيحية الافتراضية؟`)) return;
+  await MediaStore.deleteItemImage(it.uid);
+  it.hasImage = false;
+  it.imgUpdatedAt = 0;
+  saveAll(true);
+  renderTable();
+  const defUrl = getDefaultItemImageDataUrl(it);
+  if (defUrl) {
+    const dMeta = DEPT_META[it.dept] || DEPT_META.elec;
+    const pTxt = Number(it.price) > 0 ? formatIQD(it.price) : 'غير محدد';
+    updateLightboxDisplay(
+      it.name,
+      `${dMeta.icon} ${dMeta.short} • الرصيد: ${Number(it.qty).toLocaleString('en-US')} ${it.unit || 'عدد'} • السعر: ${pTxt} • 🎨 صورة توضيحية افتراضية`,
+      defUrl,
+      it.uid
+    );
+  } else {
+    closeImageLightbox();
+  }
+  showAppToast(`↺ تمت العودة للصورة التوضيحية لـ "${it.name}"`, 'success');
+}
+
+function bindImageDropZone(el, onImageResult) {
+  if (!el || el.dataset.dropBound === '1') return;
+  el.dataset.dropBound = '1';
+  let dragDepth = 0;
+  el.addEventListener('dragenter', e => {
+    e.preventDefault(); e.stopPropagation();
+    dragDepth++;
+    el.classList.add('dropzone-active');
+  });
+  el.addEventListener('dragover', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    el.classList.add('dropzone-active');
+  });
+  el.addEventListener('dragleave', e => {
+    e.preventDefault(); e.stopPropagation();
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) el.classList.remove('dropzone-active');
+  });
+  el.addEventListener('drop', async e => {
+    e.preventDefault(); e.stopPropagation();
+    dragDepth = 0;
+    el.classList.remove('dropzone-active');
+    const res = await extractDroppedImageFile(e.dataTransfer);
+    if (res) await onImageResult(res);
+    else showAppToast('⚠️ يرجى إسقاط ملف صورة صالح (JPG / PNG / WebP).', 'warn');
+  });
+}
+
+function hasDraggableImagePayload(dt) {
+  if (!dt) return false;
+  const types = Array.from(dt.types || []);
+  return types.includes('Files') || types.includes('text/uri-list') || types.includes('text/html');
+}
+function onItemDropZoneDragEnter(e, el) {
+  if (!hasDraggableImagePayload(e.dataTransfer)) return;
+  e.preventDefault();
+  const depth = (Number(el.dataset.dragDepth) || 0) + 1;
+  el.dataset.dragDepth = String(depth);
+  el.classList.add('item-drop-over');
+}
+function onItemDropZoneDragOver(e, el) {
+  if (!hasDraggableImagePayload(e.dataTransfer)) return;
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+  el.classList.add('item-drop-over');
+}
+function onItemDropZoneDragLeave(e, el) {
+  const depth = Math.max(0, (Number(el.dataset.dragDepth) || 1) - 1);
+  el.dataset.dragDepth = String(depth);
+  if (depth === 0) el.classList.remove('item-drop-over');
+}
+async function onItemDropZoneDrop(e, el, uid) {
+  if (!hasDraggableImagePayload(e.dataTransfer)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  el.dataset.dragDepth = '0';
+  el.classList.remove('item-drop-over');
+  const res = await extractDroppedImageFile(e.dataTransfer);
+  if (res) await applyImageFileToItemUid(res, uid);
+  else showAppToast('⚠️ يرجى إسقاط ملف صورة صالح (JPG / PNG / WebP).', 'warn');
+}
+
+function onThumbDragOver(e, el) {
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+  el.classList.add('thumb-drop-over');
+}
+function onThumbDragLeave(e, el) {
+  e.preventDefault();
+  e.stopPropagation();
+  el.classList.remove('thumb-drop-over');
+}
+async function onThumbDrop(e, el, uid) {
+  e.preventDefault();
+  e.stopPropagation();
+  el.classList.remove('thumb-drop-over');
+  const parentZone = el.closest && el.closest('.item-drop-over');
+  if (parentZone) {
+    parentZone.dataset.dragDepth = '0';
+    parentZone.classList.remove('item-drop-over');
+  }
+  const res = await extractDroppedImageFile(e.dataTransfer);
+  if (res) await applyImageFileToItemUid(res, uid);
+  else showAppToast('⚠️ يرجى إسقاط ملف صورة صالح فوق صورة المادة.', 'warn');
+}
+
+function initGlobalImageDropAndPaste() {
+  window.addEventListener('dragover', e => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('drop', e => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+      e.preventDefault();
+    }
+  });
+
+  bindImageDropZone(document.getElementById('newItemImgBox'), res => applyImageFileToModal(res, 'new'));
+  bindImageDropZone(document.getElementById('editItemImgBox'), res => applyImageFileToModal(res, 'edit'));
+  bindImageDropZone(document.getElementById('lightboxDropZone'), res => {
+    if (activeLightboxUid) return applyImageFileToItemUid(res, activeLightboxUid);
+  });
+  bindImageDropZone(document.getElementById('lightboxImgWrap'), res => {
+    if (activeLightboxUid) return applyImageFileToItemUid(res, activeLightboxUid);
+  });
+
+  document.addEventListener('paste', async e => {
+    const dt = e.clipboardData;
+    if (!dt || !dt.items) return;
+    const imgItem = Array.from(dt.items).find(x => x.kind === 'file' && x.type.startsWith('image/'));
+    if (!imgItem) return;
+    const file = imgItem.getAsFile();
+    if (!file) return;
+    if (document.getElementById('addModal')?.classList.contains('open')) {
+      e.preventDefault();
+      await applyImageFileToModal({ file }, 'new');
+    } else if (document.getElementById('editModal')?.classList.contains('open')) {
+      e.preventDefault();
+      await applyImageFileToModal({ file }, 'edit');
+    } else if (activeLightboxUid && document.getElementById('imageLightboxModal')?.classList.contains('open')) {
+      e.preventDefault();
+      await applyImageFileToItemUid({ file }, activeLightboxUid);
+    }
+  });
+}
+
+
 function refreshAllUI() {
   syncKeeperNamesToUI();
   populateFilterCategories();
@@ -7393,6 +8819,7 @@ generateIosAppIcon();
 applyPrintScaleSettings(printScalePct, printSpacePct);
 syncKeeperNamesToUI();
 refreshAllUI();
+initGlobalImageDropAndPaste();
 startAutoSyncLoop();
 flushPendingMediaUploads();
 </script>
