@@ -851,48 +851,128 @@
     border-top: 2px solid var(--gold);
   }
 
-  /* ================= ELEGANT OFFICIAL A4 VOUCHER DESIGN (FULL-PAGE PROPORTIONAL SPACING) ================= */
+  /* ================= ELEGANT OFFICIAL A4 VOUCHER DESIGN (DYNAMIC SCALE & MULTI-PAGE) ================= */
+  :root {
+    --vp-scale: 1;
+    --vp-space: 1;
+  }
   @page {
     size: A4 portrait;
     margin: 10mm;
+  }
+  .print-controls-bar {
+    background: #ffffff;
+    border: 1.5px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: var(--shadow-sm);
+  }
+  .print-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .print-ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .print-ctrl-group input[type="range"] {
+    width: 140px;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  .print-scale-val {
+    display: inline-block;
+    min-width: 48px;
+    text-align: center;
+    background: var(--gold-bg);
+    color: var(--gold-dark);
+    border: 1px solid var(--border-gold);
+    padding: 2px 7px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .print-presets {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .print-preset-btn {
+    padding: 3px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--navy);
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .print-preset-btn:hover,
+  .print-preset-btn.active {
+    background: var(--navy);
+    color: #fde68a;
+    border-color: var(--navy);
+  }
+  .print-ctrl-hint {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #475569;
+    background: #f8fafc;
+    border-right: 3px solid var(--gold);
+    padding: 5px 10px;
+    border-radius: 6px;
   }
   .voucher-paper {
     background: #ffffff;
     color: #0f172a;
     width: 100%;
     max-width: 210mm;
-    min-height: 272mm;
+    min-height: 0;
+    height: auto;
     margin: 0 auto;
     border-radius: 10px;
-    padding: 24px 28px;
-    border: 2px solid #14213d;
+    padding: calc(20px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(22px * var(--vp-scale, 1));
+    border: calc(2px * var(--vp-scale, 1)) solid #14213d;
     box-shadow: var(--shadow-md);
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: block;
+    box-sizing: border-box;
+    font-size: calc(0.92rem * var(--vp-scale, 1));
   }
   .vp-top-section {
     width: 100%;
+    display: block;
   }
   .vp-middle-section {
-    flex: 1;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 8px 0;
+    display: block;
+    padding: calc(6px * var(--vp-scale, 1) * var(--vp-space, 1)) 0;
   }
   .vp-bottom-section {
     width: 100%;
-    margin-top: 24px;
+    display: block;
+    margin-top: calc(22px * var(--vp-scale, 1) * var(--vp-space, 1));
+    break-inside: avoid;
     page-break-inside: avoid;
   }
   .vp-top-accent {
-    height: 8px;
+    height: calc(7px * var(--vp-scale, 1));
     background: linear-gradient(90deg, #14213d 0%, #b47b18 50%, #14213d 100%);
     border-radius: 4px;
-    margin-bottom: 18px;
+    margin-bottom: calc(15px * var(--vp-scale, 1) * var(--vp-space, 1));
   }
   .vp-header {
     display: flex;
@@ -912,53 +992,55 @@
     width: 58px;
     height: 58px;
     border-radius: 12px;
+    width: calc(54px * var(--vp-scale, 1));
+    height: calc(54px * var(--vp-scale, 1));
     background: #14213d;
     color: #fde68a;
     border: 2px solid #b47b18;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 27px;
+    font-size: calc(25px * var(--vp-scale, 1));
     flex-shrink: 0;
   }
   .vp-company h2 {
-    font-size: 1.42rem;
+    font-size: calc(1.32rem * var(--vp-scale, 1));
     font-weight: 800;
     color: #14213d;
-    line-height: 1.25;
+    line-height: 1.28;
   }
   .vp-company .vp-dept-tag {
     display: inline-block;
-    margin-top: 5px;
+    margin-top: calc(4px * var(--vp-scale, 1));
     background: #f1f5f9;
     color: #14213d;
     border: 1px solid #cbd5e1;
-    padding: 3px 12px;
+    padding: calc(3px * var(--vp-scale, 1)) calc(11px * var(--vp-scale, 1));
     border-radius: 6px;
-    font-size: 0.86rem;
+    font-size: calc(0.84rem * var(--vp-scale, 1));
     font-weight: 800;
   }
   .vp-doc-box {
     text-align: center;
-    min-width: 220px;
+    min-width: calc(195px * var(--vp-scale, 1));
   }
   .vp-badge {
-    padding: 9px 18px;
+    padding: calc(7px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(16px * var(--vp-scale, 1));
     border-radius: 8px;
     font-weight: 800;
-    font-size: 1.04rem;
+    font-size: calc(1.0rem * var(--vp-scale, 1));
     text-align: center;
   }
-  .vp-badge-in { background: #ecfdf5; color: #065f46; border: 2px solid #059669; }
-  .vp-badge-out { background: #fef2f2; color: #991b1b; border: 2px solid #dc2626; }
+  .vp-badge-in { background: #ecfdf5; color: #065f46; border: calc(2px * var(--vp-scale, 1)) solid #059669; }
+  .vp-badge-out { background: #fef2f2; color: #991b1b; border: calc(2px * var(--vp-scale, 1)) solid #dc2626; }
   .vp-number-box {
-    margin-top: 8px;
+    margin-top: calc(7px * var(--vp-scale, 1) * var(--vp-space, 1));
     background: #f8fafc;
     border: 1.5px solid #14213d;
     border-radius: 7px;
-    padding: 5px 12px;
+    padding: calc(4px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(11px * var(--vp-scale, 1));
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: calc(0.92rem * var(--vp-scale, 1));
     color: #14213d;
   }
 
@@ -967,33 +1049,35 @@
     background: #fef9e7;
     border: 2px solid #b47b18;
     border-radius: 9px;
-    padding: 11px 18px;
-    margin-bottom: 16px;
+    padding: calc(10px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(16px * var(--vp-scale, 1));
+    margin-bottom: calc(14px * var(--vp-scale, 1) * var(--vp-space, 1));
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: calc(8px * var(--vp-scale, 1));
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .vp-entry-date-main {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 1.04rem;
+    gap: calc(9px * var(--vp-scale, 1));
+    font-size: calc(1.0rem * var(--vp-scale, 1));
     font-weight: 800;
     color: #14213d;
   }
   .vp-entry-date-pill {
     background: #14213d;
     color: #fde68a;
-    padding: 4px 15px;
+    padding: calc(3px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(14px * var(--vp-scale, 1));
     border-radius: 7px;
-    font-size: 1.04rem;
+    font-size: calc(1.0rem * var(--vp-scale, 1));
     font-weight: 800;
     letter-spacing: 0.03em;
   }
   .vp-shop-date-sub {
-    font-size: 0.9rem;
+    font-size: calc(0.88rem * var(--vp-scale, 1));
     font-weight: 800;
     color: #78350f;
   }
@@ -1001,41 +1085,57 @@
   .vp-meta {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px 22px;
+    gap: calc(10px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(18px * var(--vp-scale, 1));
     background: #f8fafc;
     border: 1.5px solid #cbd5e1;
     border-radius: 9px;
-    padding: 15px 18px;
-    margin-bottom: 18px;
-    font-size: 0.92rem;
+    padding: calc(13px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(16px * var(--vp-scale, 1));
+    margin-bottom: calc(16px * var(--vp-scale, 1) * var(--vp-space, 1));
+    font-size: calc(0.9rem * var(--vp-scale, 1));
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .vp-meta-item {
     display: flex;
     align-items: baseline;
-    gap: 7px;
+    flex-wrap: wrap;
+    gap: calc(6px * var(--vp-scale, 1));
     border-bottom: 1px dashed #cbd5e1;
-    padding-bottom: 6px;
+    padding-bottom: calc(5px * var(--vp-scale, 1) * var(--vp-space, 1));
   }
   .vp-meta-item strong { color: #14213d; white-space: nowrap; }
-  .vp-meta-item span { color: #1e293b; font-weight: 700; }
+  .vp-meta-item span { color: #1e293b; font-weight: 700; word-break: break-word; }
 
-  .vp-table { width: 100%; border-collapse: collapse; min-width: 100%; margin-bottom: 16px; }
+  .vp-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 100%;
+    margin-bottom: calc(14px * var(--vp-scale, 1) * var(--vp-space, 1));
+    page-break-inside: auto;
+    break-inside: auto;
+  }
   .vp-table th {
     background: #14213d !important;
     color: #fde68a !important;
-    padding: 11px 10px;
-    font-size: 0.87rem;
+    padding: calc(9px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(8px * var(--vp-scale, 1));
+    font-size: calc(0.84rem * var(--vp-scale, 1));
     border: 1px solid #14213d;
+    line-height: 1.35;
   }
   .vp-table td {
-    padding: 11px 10px;
+    padding: calc(9px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(8px * var(--vp-scale, 1));
     border: 1px solid #cbd5e1;
     color: #0f172a;
     background: #ffffff !important;
-    font-size: 0.9rem;
+    font-size: calc(0.88rem * var(--vp-scale, 1));
+    line-height: 1.45;
+    word-break: break-word;
   }
   .vp-table tbody tr:nth-child(even) td {
     background: #f8fafc !important;
+  }
+  .vp-table tfoot {
+    display: table-row-group;
   }
   .vp-table tfoot td {
     background: #fef9e7 !important;
@@ -1043,28 +1143,30 @@
     border-top: 2px solid #b47b18;
     border-bottom: 2px solid #14213d;
     color: #14213d;
-    padding: 11px 12px;
+    padding: calc(10px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(10px * var(--vp-scale, 1));
+    font-size: calc(0.92rem * var(--vp-scale, 1));
   }
 
   /* Financial Breakdown Box for Inbound Vouchers on A4 */
   .vp-financial-box {
     width: 100%;
-    max-width: 380px;
+    max-width: calc(380px * var(--vp-scale, 1));
     margin-right: auto;
-    margin-bottom: 18px;
+    margin-bottom: calc(16px * var(--vp-scale, 1) * var(--vp-space, 1));
     border: 1.5px solid #14213d;
     border-radius: 9px;
     overflow: hidden;
     background: #ffffff;
+    break-inside: avoid;
     page-break-inside: avoid;
   }
   .vp-fin-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 14px;
+    padding: calc(7px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(13px * var(--vp-scale, 1));
     border-bottom: 1px solid #e2e8f0;
-    font-size: 0.9rem;
+    font-size: calc(0.88rem * var(--vp-scale, 1));
     font-weight: 700;
     color: #1e293b;
   }
@@ -1074,10 +1176,10 @@
   .vp-fin-row.vp-fin-net {
     background: #fef9e7;
     border-top: 2px solid #b47b18;
-    font-size: 1.02rem;
+    font-size: calc(1.0rem * var(--vp-scale, 1));
     font-weight: 800;
     color: #14213d;
-    padding: 10px 14px;
+    padding: calc(9px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(13px * var(--vp-scale, 1));
   }
 
   /* Notes Box on A4 Voucher (Both Inbound & Outbound) */
@@ -1087,19 +1189,20 @@
     border: 1.5px solid #cbd5e1;
     border-right: 4px solid #b47b18;
     border-radius: 9px;
-    padding: 12px 16px;
-    margin-top: 12px;
-    min-height: 62px;
+    padding: calc(11px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(15px * var(--vp-scale, 1));
+    margin-top: calc(12px * var(--vp-scale, 1) * var(--vp-space, 1));
+    min-height: calc(56px * var(--vp-scale, 1) * var(--vp-space, 1));
+    break-inside: avoid;
     page-break-inside: avoid;
   }
   .vp-notes-title {
-    font-size: 0.88rem;
+    font-size: calc(0.86rem * var(--vp-scale, 1));
     font-weight: 800;
     color: #14213d;
-    margin-bottom: 5px;
+    margin-bottom: calc(4px * var(--vp-scale, 1) * var(--vp-space, 1));
   }
   .vp-notes-content {
-    font-size: 0.9rem;
+    font-size: calc(0.88rem * var(--vp-scale, 1));
     font-weight: 700;
     color: #1e293b;
     line-height: 1.6;
@@ -1107,45 +1210,49 @@
   }
   .vp-notes-empty-lines {
     border-bottom: 1px dashed #cbd5e1;
-    height: 24px;
-    margin-top: 4px;
+    height: calc(22px * var(--vp-scale, 1) * var(--vp-space, 1));
+    margin-top: calc(4px * var(--vp-scale, 1));
   }
 
   .vp-signatures {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 36px;
-    padding: 0 8px;
-    font-size: 0.92rem;
+    gap: calc(20px * var(--vp-scale, 1));
+    margin-top: calc(32px * var(--vp-scale, 1) * var(--vp-space, 1));
+    padding: 0 calc(8px * var(--vp-scale, 1));
+    font-size: calc(0.9rem * var(--vp-scale, 1));
+    break-inside: avoid;
     page-break-inside: avoid;
   }
   .vp-sig-box {
     border-top: 1.5px solid #14213d;
-    padding-top: 10px;
+    padding-top: calc(9px * var(--vp-scale, 1) * var(--vp-space, 1));
     text-align: center;
     color: #14213d;
     font-weight: 800;
   }
   .vp-sig-sub {
     font-weight: 700;
-    font-size: 0.84rem;
+    font-size: calc(0.82rem * var(--vp-scale, 1));
     color: #475569;
-    margin-top: 3px;
+    margin-top: calc(3px * var(--vp-scale, 1));
+    word-break: break-word;
   }
   .vp-footer-note {
-    margin-top: 24px;
-    padding-top: 11px;
+    margin-top: calc(20px * var(--vp-scale, 1) * var(--vp-space, 1));
+    padding-top: calc(10px * var(--vp-scale, 1) * var(--vp-space, 1));
     border-top: 1.5px solid #cbd5e1;
-    font-size: 0.79rem;
+    font-size: calc(0.77rem * var(--vp-scale, 1));
     font-weight: 700;
     color: #475569;
     display: flex;
     justify-content: space-between;
     gap: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  /* Dedicated Top-Level Print Root (Fixes Blank White Sheet Issue 100%) */
+  /* Dedicated Top-Level Print Root (Clean Reflow & Multi-Page A4) */
   #printRoot {
     display: none;
   }
@@ -1155,22 +1262,27 @@
       background: #ffffff !important;
       margin: 0 !important;
       padding: 0 !important;
+      width: 100% !important;
       height: auto !important;
       overflow: visible !important;
     }
     #loginScreen,
     #appMainShell,
     .modal-backdrop,
-    .no-print {
+    .no-print,
+    #toastContainer {
       display: none !important;
     }
     #printRoot {
       display: block !important;
       position: static !important;
       width: 100% !important;
-      max-width: 210mm !important;
-      margin: 0 auto !important;
+      max-width: none !important;
+      min-height: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
       padding: 0 !important;
+      overflow: visible !important;
       background: #ffffff !important;
       color: #0f172a !important;
       -webkit-print-color-adjust: exact !important;
@@ -1182,20 +1294,50 @@
       print-color-adjust: exact !important;
     }
     #printRoot .voucher-paper {
+      display: block !important;
       box-shadow: none !important;
       border-radius: 0 !important;
-      border: 2px solid #14213d !important;
-      padding: 20px 24px !important;
+      border: calc(2px * var(--vp-scale, 1)) solid #14213d !important;
+      padding: calc(14px * var(--vp-scale, 1) * var(--vp-space, 1)) calc(18px * var(--vp-scale, 1)) !important;
       width: 100% !important;
-      max-width: 100% !important;
-      min-height: 274mm !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
+      max-width: none !important;
+      min-height: 0 !important;
+      height: auto !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
     }
-    #printRoot .vp-table thead { display: table-header-group; }
-    #printRoot .vp-table tr { page-break-inside: avoid; }
-    #printRoot .vp-signatures { page-break-inside: avoid; }
+    #printRoot .vp-top-section,
+    #printRoot .vp-middle-section,
+    #printRoot .vp-bottom-section {
+      display: block !important;
+      flex: none !important;
+      min-height: 0 !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #printRoot .vp-bottom-section {
+      margin-top: calc(18px * var(--vp-scale, 1) * var(--vp-space, 1)) !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    #printRoot .vp-table {
+      width: 100% !important;
+      page-break-inside: auto !important;
+      break-inside: auto !important;
+    }
+    #printRoot .vp-table thead { display: table-header-group !important; }
+    #printRoot .vp-table tfoot { display: table-row-group !important; }
+    #printRoot .vp-table tr,
+    #printRoot .vp-header,
+    #printRoot .vp-entry-date-banner,
+    #printRoot .vp-meta,
+    #printRoot .vp-financial-box,
+    #printRoot .vp-notes-box,
+    #printRoot .vp-signatures,
+    #printRoot .vp-footer-note {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
   }
 
   /* ================= LOGIN SCREEN ================= */
@@ -2062,6 +2204,292 @@
   }
 }
 
+  /* ================= STACKED MODALS, MEDIA (IMAGES + PDF), TOAST ================= */
+  #addModal, #editModal { z-index: 130; }
+  #pdfPreviewModal { z-index: 145; }
+  #imageLightboxModal { z-index: 155; }
+
+  .item-media-box {
+    border: 1.5px dashed var(--border-gold);
+    background: var(--bg-elevated);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .item-media-preview {
+    width: 68px;
+    height: 68px;
+    border-radius: 10px;
+    background: #e9e4d7;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 1.45rem;
+    color: var(--text-muted);
+  }
+  .item-media-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+  }
+  .item-media-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 180px;
+  }
+  .item-media-btns {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .item-media-hint {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .pic-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pic-thumb-img {
+    width: 62px;
+    height: 62px;
+    border-radius: 11px;
+    object-fit: cover;
+    border: 1.5px solid var(--border-gold);
+    background: #e9e4d7;
+    flex-shrink: 0;
+    cursor: zoom-in;
+    box-shadow: 0 2px 6px rgba(20, 33, 61, 0.10);
+  }
+  .pic-thumb-img.is-loading {
+    opacity: 0.55;
+  }
+  .pic-add-photo-btn {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 7px;
+    padding: 2px 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .pic-add-photo-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-dark);
+    background: var(--gold-bg);
+  }
+  .tbl-name-flex {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .tbl-thumb-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1.5px solid var(--border-gold);
+    background: #e9e4d7;
+    flex-shrink: 0;
+    cursor: zoom-in;
+  }
+  .instant-item-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    object-fit: cover;
+    border: 1.5px solid var(--border-gold);
+    background: #e9e4d7;
+    flex-shrink: 0;
+    cursor: zoom-in;
+  }
+
+  /* PDF Scanner Attachment Box (Archive Only, Never Printed) */
+  .pdf-attach-box {
+    background: linear-gradient(135deg, #f0f6ff, #e6effc);
+    border: 1.5px dashed #3b82f6;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pdf-attach-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pdf-attach-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pdf-archive-only-tag {
+    background: #1e3a8a;
+    color: #fde68a;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pdf-file-status {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pdf-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .pdf-chip-btn:hover {
+    background: #1e40af;
+    color: #ffffff;
+    border-color: #1e40af;
+  }
+  .pdf-view-card {
+    margin-top: 12px;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 11px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .vb-search-add-row {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .vb-search-add-row .vb-item-search {
+    flex: 1;
+    min-width: 0;
+  }
+  .vb-inline-new-btn {
+    background: #e3f3eb;
+    color: #065f46;
+    border: 1px solid #059669;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vb-inline-new-btn:hover {
+    background: #059669;
+    color: #ffffff;
+  }
+  .voucher-add-hint {
+    display: none;
+    background: #e3f3eb;
+    border: 1px solid #86efac;
+    color: #065f46;
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .voucher-add-hint.visible { display: block; }
+
+  .lightbox-img-wrap {
+    background: #f5f2eb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 68vh;
+    overflow: hidden;
+  }
+  .lightbox-img-wrap img {
+    max-width: 100%;
+    max-height: 64vh;
+    border-radius: 8px;
+    object-fit: contain;
+    display: block;
+  }
+  .pdf-iframe-frame {
+    width: 100%;
+    height: 68vh;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+  #toastContainer {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 250;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 340px;
+    pointer-events: none;
+  }
+  .app-toast {
+    background: #14213d;
+    color: #fde68a;
+    border: 1.5px solid #b47b18;
+    border-radius: 11px;
+    padding: 10px 14px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    line-height: 1.4;
+    pointer-events: auto;
+  }
+  .app-toast.ok { background: #065f46; color: #ecfdf5; border-color: #10b981; }
+  .app-toast.err { background: #991b1b; color: #fef2f2; border-color: #f87171; }
+  @media (max-width: 720px) {
+    #toastContainer { left: 12px; right: 12px; bottom: 82px; max-width: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -2295,7 +2723,7 @@
           <option value="LOW">مخزون منخفض (1 - 99)</option>
           <option value="OUT">نافد (0)</option>
         </select>
-        <button class="btn btn-warn" onclick="zeroAllQuantities()" title="تصفير أعداد القسم المعروض">🔄 تصفير الأعداد</button>
+        <button class="btn btn-warn" id="zeroQtyBtn" style="display:none;" onclick="zeroAllQuantities()" title="تصفير أعداد القسم المعروض (الإدارة العامة فقط)">🔄 تصفير الأعداد</button>
       </div>
       <div class="color-filters" id="colorFilterBar"></div>
 
@@ -2356,7 +2784,7 @@
   <div id="viewVouchers" style="display:none;">
     <div class="toolbar" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;">
       <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;align-items:center;">
-        <input type="text" id="vSearchInput" class="input" style="max-width:300px;" placeholder="بحث برقم الوصل أو المستلم أو اسم المادة..." oninput="renderVouchersTable()">
+        <input type="text" id="vSearchInput" class="input" style="max-width:300px;" placeholder="بحث برقم الوصل أو المورد أو المستلم أو اسم المادة..." oninput="renderVouchersTable()">
         <select id="vTypeFilter" class="select" style="max-width:210px;" onchange="renderVouchersTable()">
           <option value="ALL">جميع الوصولات والسندات</option>
           <option value="out">الوصولات المخرجة فقط (-)</option>
@@ -2378,7 +2806,7 @@
             <th>القسم</th>
             <th>نوع الوصل</th>
             <th>تاريخ الادخال</th>
-            <th>المستلم / الجهة المجهزة</th>
+            <th>المورد (إدخال) / المستلم (إخراج)</th>
             <th>عدد الآيتمات</th>
             <th>المجموع</th>
             <th style="width:340px;">عرض وتعديل وطباعة وحذف</th>
@@ -2510,10 +2938,11 @@
       <div class="form-group">
         <label>
           <span id="vbPartyLabel">الجهة المجهزة / المورد</span>
-          <button type="button" class="inline-add-link" onclick="saveCurrentPartyToList()">+ حفظ للاختيار مستقبلاً</button>
+          <button type="button" class="inline-add-link" id="vbSavePartyBtn" onclick="saveCurrentPartyToList()">+ حفظ المورد</button>
         </label>
-        <input type="text" id="vbPartyInput" list="savedPartiesList" class="input" placeholder="اكتب أو اختر من القائمة المحفوظة...">
-        <datalist id="savedPartiesList"></datalist>
+        <input type="text" id="vbPartyInput" list="savedSuppliersList" class="input" placeholder="اكتب أو اختر من قائمة الموردين المحفوظين...">
+        <datalist id="savedSuppliersList"></datalist>
+        <datalist id="savedReceiversList"></datalist>
       </div>
 
       <div class="form-group">
@@ -2560,10 +2989,30 @@
       </div>
     </div>
 
+    <!-- INBOUND SCANNER PDF ATTACHMENT (ARCHIVE ONLY — NEVER PRINTED) -->
+    <div id="vbInboundPdfRow" class="pdf-attach-box no-print">
+      <div class="pdf-attach-top">
+        <div class="pdf-attach-title">
+          <span>📄 مرفق سكنر الوصل / الفاتورة (PDF)</span>
+          <span class="pdf-archive-only-tag">للأرشيف فقط — لا يظهر بالطباعة</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <input type="file" id="vbPdfFileInput" accept="application/pdf,.pdf" style="display:none;" onchange="handleVoucherPdfInputChange(event)">
+          <button type="button" class="mini-btn" style="color:#1e40af;border-color:#3b82f6;background:#ffffff;" onclick="document.getElementById('vbPdfFileInput').click()">📎 اختيار ملف PDF</button>
+          <button type="button" class="mini-btn" id="vbPdfPreviewBtn" style="display:none;color:#065f46;border-color:#10b981;background:#ecfdf5;" onclick="previewPendingVoucherPdf()">👁️ معاينة</button>
+          <button type="button" class="mini-btn mini-btn-del" id="vbPdfRemoveBtn" style="display:none;" onclick="removePendingVoucherPdf()">🗑️ إزالة</button>
+        </div>
+      </div>
+      <div class="pdf-file-status" id="vbPdfStatusText">لا يوجد ملف PDF مرفق (اختياري • الحد الأقصى 8 ميجابايت • يتزامن أونلاين ولا يظهر بالطباعة).</div>
+    </div>
+
     <div class="voucher-items-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <strong style="font-size:0.88rem;color:var(--navy);">المواد / الآيتمات المدرجة في الوصل (يظهر السعر تلقائياً عند اختيار المادة):</strong>
-        <button type="button" class="mini-btn" style="color:var(--gold-dark);border-color:var(--gold);background:var(--gold-bg);" onclick="addVoucherLine()">+ إضافة مادة أخرى</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="mini-btn mini-btn-in" onclick="openAddModalFromVoucher()" title="إضافة مادة جديدة للمخزن وإدراجها فوراً في الوصل">+ مادة جديدة</button>
+          <button type="button" class="mini-btn" style="color:var(--gold-dark);border-color:var(--gold);background:var(--gold-bg);" onclick="addVoucherLine()">+ إضافة مادة أخرى</button>
+        </div>
       </div>
       <div id="vbLinesHeader" style="display:grid;grid-template-columns:2.5fr 0.85fr 1.15fr 1.15fr 38px;gap:8px;font-size:0.77rem;font-weight:800;color:var(--text-muted);margin-bottom:6px;padding:0 4px;">
         <span>المادة (بحث + اختيار)</span>
@@ -2620,14 +3069,41 @@
 
 <!-- MODAL 2: OFFICIAL PRINT PREVIEW -->
 <div class="modal-backdrop no-print" id="printPreviewModal">
-  <div class="modal" style="max-width:860px;background:#f5f2eb;">
-    <h3 class="no-print">
+  <div class="modal" style="max-width:920px;background:#f5f2eb;">
+    <h3 class="no-print" style="flex-wrap:wrap;gap:8px;">
       <span>معاينة الوصل الرسمي قبل الطباعة (A4)</span>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-gold" onclick="executePrintNow()">🖨️ طباعة الوصل / حفظ PDF</button>
         <button class="btn" onclick="closeModals()">إغلاق</button>
       </div>
     </h3>
+    <div class="print-controls-bar no-print">
+      <div class="print-controls-row">
+        <div class="print-ctrl-group">
+          <label for="printScaleRange">🔎 حجم الخط والقياس:</label>
+          <input type="range" id="printScaleRange" min="75" max="160" step="5" value="100" oninput="onPrintControlChange()">
+          <span class="print-scale-val" id="printScaleVal">100%</span>
+        </div>
+        <div class="print-ctrl-group">
+          <label for="printSpaceRange">↕️ تباعد التفاصيل:</label>
+          <input type="range" id="printSpaceRange" min="80" max="160" step="10" value="100" oninput="onPrintControlChange()">
+          <span class="print-scale-val" id="printSpaceVal">100%</span>
+        </div>
+      </div>
+      <div class="print-controls-row">
+        <div class="print-presets" id="printScalePresets">
+          <button type="button" class="print-preset-btn" data-scale="85" onclick="setPrintScalePreset(85)">85% مدمج</button>
+          <button type="button" class="print-preset-btn active" data-scale="100" onclick="setPrintScalePreset(100)">100% قياسي</button>
+          <button type="button" class="print-preset-btn" data-scale="115" onclick="setPrintScalePreset(115)">115% أكبر</button>
+          <button type="button" class="print-preset-btn" data-scale="130" onclick="setPrintScalePreset(130)">130% كبير</button>
+          <button type="button" class="print-preset-btn" data-scale="145" onclick="setPrintScalePreset(145)">145% ضخم</button>
+          <button type="button" class="print-preset-btn" onclick="resetPrintScaleControls()">↺ إعادة ضبط</button>
+        </div>
+      </div>
+      <div class="print-ctrl-hint">
+        💡 عند زيادة القياس أو التباعد يكبر الخط وتتباعد الصفوف تلقائياً، وإذا تجاوزت ورقة A4 ينتقل الباقي بسلاسة لورقة ثانية مع تكرار رأس الجدول.
+      </div>
+    </div>
     <div id="printArea"></div>
   </div>
 </div>
@@ -2651,7 +3127,7 @@
       <button class="btn btn-backup" style="width:100%;justify-content:center;" onclick="document.getElementById('restoreFileInput').click()">⬆️ اختيار ملف نسخة احتياطية واستعادتها</button>
     </div>
 
-    <div style="background:#f8e5e5;border:1px solid #e5a9a9;border-radius:12px;padding:12px;">
+    <div id="backupFactoryResetBox" style="background:#f8e5e5;border:1px solid #e5a9a9;border-radius:12px;padding:12px;display:none;">
       <div style="font-weight:800;font-size:0.84rem;color:#991b1b;margin-bottom:5px;">3. إعادة ضبط المصنع</div>
       <button class="btn btn-out" style="width:100%;justify-content:center;font-size:0.8rem;" onclick="resetOriginalData()">استعادة الأرصدة الأصلية للأقسام الثلاثة ومسح الوصولات</button>
     </div>
@@ -2666,6 +3142,9 @@
 <div class="modal-backdrop no-print" id="addModal">
   <div class="modal modal-sm">
     <h3>➕ إضافة مادة جديدة</h3>
+    <div id="newItemVoucherHint" class="voucher-add-hint">
+      ✨ تم فتح الإضافة من داخل الوصل — ستُدرج المادة تلقائياً بالوصل بدون فقدان البيانات المكتوبة. اترك العدد الافتتاحي <strong>0</strong> إذا كنت ستدخله عبر سند الإدخال الحالي.
+    </div>
     <div class="form-grid">
       <div class="form-group">
         <label>القسم</label>
@@ -2734,8 +3213,23 @@
       </div>
     </div>
 
+    <div class="form-group">
+      <label>صورة المادة (اختياري — تُضغط تلقائياً وتتزامن أونلاين)</label>
+      <div class="item-media-box">
+        <div class="item-media-preview" id="newItemImgPreview">🖼️</div>
+        <div class="item-media-actions">
+          <input type="file" id="newItemImgInput" accept="image/*" style="display:none;" onchange="handleItemImageSelected(event, 'new')">
+          <div class="item-media-btns">
+            <button type="button" class="mini-btn" style="color:var(--navy);border-color:var(--gold);background:#ffffff;" onclick="document.getElementById('newItemImgInput').click()">📷 اختيار / تصوير صورة</button>
+            <button type="button" class="mini-btn mini-btn-del" id="newItemImgClearBtn" style="display:none;" onclick="clearItemImageSelection('new')">🗑️ إزالة</button>
+          </div>
+          <span class="item-media-hint" id="newItemImgHint">لا توجد صورة محددة.</span>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-footer">
-      <button class="btn" onclick="closeModals()">إلغاء</button>
+      <button class="btn" onclick="closeAddModal()">إلغاء</button>
       <button class="btn btn-gold" onclick="submitNewItem()">إضافة المادة</button>
     </div>
   </div>
@@ -2814,8 +3308,23 @@
       </div>
     </div>
 
+    <div class="form-group">
+      <label>صورة المادة (اختياري — تُضغط تلقائياً وتتزامن أونلاين)</label>
+      <div class="item-media-box">
+        <div class="item-media-preview" id="editItemImgPreview">🖼️</div>
+        <div class="item-media-actions">
+          <input type="file" id="editItemImgInput" accept="image/*" style="display:none;" onchange="handleItemImageSelected(event, 'edit')">
+          <div class="item-media-btns">
+            <button type="button" class="mini-btn" style="color:var(--navy);border-color:var(--gold);background:#ffffff;" onclick="document.getElementById('editItemImgInput').click()">📷 تغيير / تصوير صورة</button>
+            <button type="button" class="mini-btn mini-btn-del" id="editItemImgClearBtn" style="display:none;" onclick="clearItemImageSelection('edit')">🗑️ إزالة الصورة</button>
+          </div>
+          <span class="item-media-hint" id="editItemImgHint">لا توجد صورة مرفقة حالياً.</span>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-footer">
-      <button class="btn" onclick="closeModals()">إلغاء</button>
+      <button class="btn" onclick="closeEditModal()">إلغاء</button>
       <button class="btn btn-gold" onclick="submitEditItem()">💾 حفظ التعديلات</button>
     </div>
   </div>
@@ -2888,6 +3397,46 @@
     </div>
   </div>
 </div>
+
+<!-- MODAL: ITEM IMAGE LIGHTBOX -->
+<div class="modal-backdrop no-print" id="imageLightboxModal" onclick="if(event.target===this) closeImageLightbox()">
+  <div class="modal modal-sm">
+    <h3 style="gap:8px;flex-wrap:wrap;">
+      <span id="lightboxTitle">صورة المادة</span>
+      <button type="button" class="mini-btn" onclick="closeImageLightbox()">✕ إغلاق</button>
+    </h3>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImgEl" src="" alt="صورة المادة">
+    </div>
+    <div id="lightboxMeta" style="margin-top:10px;font-size:0.84rem;color:var(--text-muted);font-weight:700;"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-gold" id="lightboxEditBtn" onclick="">✏️ تعديل المادة / تغيير الصورة</button>
+      <button type="button" class="btn" onclick="closeImageLightbox()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PDF SCANNER ARCHIVE PREVIEW (NEVER PRINTED) -->
+<div class="modal-backdrop no-print" id="pdfPreviewModal" onclick="if(event.target===this) closePdfPreviewModal()">
+  <div class="modal" style="max-width:920px;">
+    <h3 style="gap:8px;flex-wrap:wrap;">
+      <span id="pdfPreviewTitle">📄 عرض مرفق السكنر (PDF — للأرشيف فقط)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-backup" id="pdfOpenNewTabBtn" style="padding:6px 12px;font-size:0.8rem;">↗️ فتح بنافذة مستقلة</button>
+        <button type="button" class="btn btn-gold" id="pdfDownloadBtn" style="padding:6px 12px;font-size:0.8rem;">⬇️ تحميل PDF</button>
+        <button type="button" class="btn" style="padding:6px 12px;font-size:0.8rem;" onclick="closePdfPreviewModal()">✕ إغلاق</button>
+      </div>
+    </h3>
+    <iframe id="pdfPreviewIframe" class="pdf-iframe-frame" title="معاينة ملف PDF"></iframe>
+    <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);font-weight:700;">
+      📌 ملاحظة: إذا كنت تتصفح من الآيفون/Safari وظهرت الصفحة الأولى فقط، اضغط <strong>"↗️ فتح بنافذة مستقلة"</strong> أو <strong>"⬇️ تحميل PDF"</strong> لاستعراض كامل الصفحات. هذا المرفق لا يظهر في طباعة الوصل أبداً.
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer" class="no-print"></div>
+
 
 <script>
 const DEFAULT_CLOUD_CONFIG = {
@@ -2963,7 +3512,11 @@ const STORAGE_KEYS = {
   UNITS: 'badoor_baghdad_unified_units_v2',
   CUSTOM_COLORS: 'badoor_baghdad_unified_colors_v1',
   PARTIES: 'badoor_baghdad_unified_parties_v1',
+  SUPPLIERS: 'badoor_baghdad_unified_suppliers_v1',
+  RECEIVERS: 'badoor_baghdad_unified_receivers_v1',
   PURCHASERS: 'badoor_baghdad_unified_purchasers_v1',
+  PRINT_SCALE: 'badoor_baghdad_print_scale_v1',
+  PRINT_SPACE: 'badoor_baghdad_print_space_v1',
   UPDATED_AT: 'badoor_baghdad_unified_updated_at_v2'
 };
 
@@ -3012,7 +3565,9 @@ let items = rawSavedItems.map(it => {
     color: it.color || '',
     qty: Number(it.qty) || 0,
     price: Number(it.price) || 0,
-    notes: it.notes || ''
+    notes: it.notes || '',
+    hasImage: Boolean(it.hasImage),
+    imgUpdatedAt: Number(it.imgUpdatedAt) || 0
   };
 });
 
@@ -3021,8 +3576,53 @@ let vouchers = JSON.parse(localStorage.getItem(STORAGE_KEYS.VOUCHERS)) ||
                [];
 
 let auditLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.AUDIT_LOGS)) || [];
-let savedParties = JSON.parse(localStorage.getItem(STORAGE_KEYS.PARTIES)) || [];
+function uniqueCleanNames(list, exclude = []) {
+  const excl = new Set(exclude);
+  const out = [];
+  const seen = new Set();
+  (Array.isArray(list) ? list : []).forEach(x => {
+    const val = String(x || '').trim();
+    if (!val || excl.has(val) || seen.has(val)) return;
+    seen.add(val);
+    out.push(val);
+  });
+  return out;
+}
+
+function deriveSuppliersAndReceivers(rawSup, rawRec, voucherList) {
+  const vList = Array.isArray(voucherList) ? voucherList : [];
+  const supFromV = vList.filter(v => v && v.type === 'in').map(v => v.party);
+  const recFromV = vList.filter(v => v && v.type === 'out').map(v => v.party);
+  const supList = uniqueCleanNames(
+    Array.isArray(rawSup) ? rawSup : supFromV,
+    ['مجهز خارجي', 'جهة مستفيدة']
+  );
+  const recList = uniqueCleanNames(
+    Array.isArray(rawRec) ? rawRec : recFromV,
+    ['مجهز خارجي', 'جهة مستفيدة']
+  );
+  return { supList, recList };
+}
+
+const _storedSuppliersRaw = localStorage.getItem(STORAGE_KEYS.SUPPLIERS);
+const _storedReceiversRaw = localStorage.getItem(STORAGE_KEYS.RECEIVERS);
+const _migratedParties = deriveSuppliersAndReceivers(
+  _storedSuppliersRaw ? JSON.parse(_storedSuppliersRaw) : null,
+  _storedReceiversRaw ? JSON.parse(_storedReceiversRaw) : null,
+  vouchers
+);
+let savedSuppliers = _migratedParties.supList;
+let savedReceivers = _migratedParties.recList;
 let savedPurchasers = JSON.parse(localStorage.getItem(STORAGE_KEYS.PURCHASERS)) || [];
+let printScalePct = Math.min(160, Math.max(75, Number(localStorage.getItem(STORAGE_KEYS.PRINT_SCALE)) || 100));
+let printSpacePct = Math.min(160, Math.max(80, Number(localStorage.getItem(STORAGE_KEYS.PRINT_SPACE)) || 100));
+let openedAddFromVoucher = false;
+let voucherAddTargetRow = null;
+let pendingNewItemImage = { dataUrl: '', size: 0, changed: false };
+let pendingEditItemImage = { dataUrl: '', size: 0, remove: false, changed: false };
+let pendingVoucherPdf = { mode: 'none', name: '', size: 0, dataUrl: '', updatedAt: 0 };
+let activePdfBlobUrl = '';
+let activeLightboxUid = null;
 
 let savedSettingsV4 = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS));
 let legacySettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEGACY_SETTINGS));
@@ -3133,12 +3733,585 @@ function saveAll(pushToCloud = true) {
   localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categoriesByDept));
   localStorage.setItem(STORAGE_KEYS.UNITS, JSON.stringify(units));
   localStorage.setItem(STORAGE_KEYS.CUSTOM_COLORS, JSON.stringify(customColors));
-  localStorage.setItem(STORAGE_KEYS.PARTIES, JSON.stringify(savedParties));
+  localStorage.setItem(STORAGE_KEYS.SUPPLIERS, JSON.stringify(savedSuppliers));
+  localStorage.setItem(STORAGE_KEYS.RECEIVERS, JSON.stringify(savedReceivers));
   localStorage.setItem(STORAGE_KEYS.PURCHASERS, JSON.stringify(savedPurchasers));
   localStorage.setItem(STORAGE_KEYS.UPDATED_AT, String(localUpdatedAt));
   if (pushToCloud && cloudConfig.provider !== 'none' && cloudConfig.url) {
     pushStateToCloud();
   }
+}
+
+/* ================= TOAST & MEDIA STORAGE ENGINE (INDEXEDDB + FIREBASE MEDIA NODES) ================= */
+function showToast(msg, kind = 'info', durationMs = 3400) {
+  const wrap = document.getElementById('toastContainer');
+  if (!wrap) return;
+  const el = document.createElement('div');
+  el.className = 'app-toast' + (kind === 'ok' ? ' ok' : kind === 'err' ? ' err' : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity 0.25s ease';
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 260);
+  }, durationMs);
+}
+
+function safeFbKey(raw) {
+  return String(raw || '').replace(/[.#$\[\]\/]/g, '_');
+}
+
+function formatFileSize(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+  return (n / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+function getMediaBaseUrl() {
+  return (cloudConfig.url || '').trim().replace(/\/+$/, '');
+}
+
+function getMediaEndpoint(kind, id) {
+  const base = getMediaBaseUrl();
+  if (!base || cloudConfig.provider !== 'firebase') return '';
+  const folder = kind === 'voucher_pdf' ? 'vouchers' : 'items';
+  return `${base}/badoor_baghdad_media/${folder}/${encodeURIComponent(safeFbKey(id))}.json`;
+}
+
+function dataUrlToBlob(dataUrl, fallbackMime = 'application/pdf') {
+  const parts = String(dataUrl || '').split(',');
+  if (parts.length < 2) return null;
+  const mimeMatch = parts[0].match(/data:([^;]+);/);
+  const mime = mimeMatch ? mimeMatch[1] : fallbackMime;
+  const binStr = atob(parts[1]);
+  const len = binStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+const MediaStore = (() => {
+  const DB_NAME = 'BadoorBaghdadMediaDB';
+  const STORE = 'media';
+  const memFallback = new Map();
+  let dbPromise = null;
+  let flushRunning = false;
+
+  function openDb() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve) => {
+      if (typeof indexedDB === 'undefined') {
+        resolve(null);
+        return;
+      }
+      try {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (e) {
+        resolve(null);
+      }
+    });
+    return dbPromise;
+  }
+
+  async function idbGet(key) {
+    const db = await openDb();
+    if (!db) return memFallback.get(key) || null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE, 'readonly');
+        const req = tx.objectStore(STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(memFallback.get(key) || null);
+      } catch (e) {
+        resolve(memFallback.get(key) || null);
+      }
+    });
+  }
+
+  async function idbSet(key, val) {
+    memFallback.set(key, val);
+    const db = await openDb();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(val, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (e) {
+        resolve();
+      }
+    });
+  }
+
+  async function idbDel(key) {
+    memFallback.delete(key);
+    const db = await openDb();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (e) {
+        resolve();
+      }
+    });
+  }
+
+  const PENDING_KEY = '__pending_media_queue__';
+  async function getPendingQueue() {
+    const q = await idbGet(PENDING_KEY);
+    return Array.isArray(q) ? q : [];
+  }
+  async function setPendingQueue(q) {
+    await idbSet(PENDING_KEY, q);
+  }
+  async function enqueuePending(op) {
+    const q = (await getPendingQueue()).filter(x => !(x.kind === op.kind && String(x.id) === String(op.id)));
+    q.push(op);
+    await setPendingQueue(q);
+  }
+  async function dequeuePending(kind, id) {
+    const q = (await getPendingQueue()).filter(x => !(x.kind === kind && String(x.id) === String(id)));
+    await setPendingQueue(q);
+  }
+
+  async function uploadToCloud(kind, id, payload) {
+    const ep = getMediaEndpoint(kind, id);
+    if (!ep) return false;
+    const res = await fetchWithTimeout(ep, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }, kind === 'voucher_pdf' ? 45000 : 15000);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return true;
+  }
+
+  async function deleteFromCloud(kind, id) {
+    const ep = getMediaEndpoint(kind, id);
+    if (!ep) return false;
+    const res = await fetchWithTimeout(ep, { method: 'DELETE' }, 10000);
+    if (!res.ok && res.status !== 404) throw new Error('HTTP ' + res.status);
+    return true;
+  }
+
+  async function fetchFromCloud(kind, id) {
+    const ep = getMediaEndpoint(kind, id);
+    if (!ep) return null;
+    const res = await fetchWithTimeout(`${ep}?t=${Date.now()}`, {}, kind === 'voucher_pdf' ? 45000 : 15000);
+    if (!res.ok) return null;
+    return await res.json();
+  }
+
+  async function saveItemImage(uid, dataUrl, updatedAt) {
+    const key = `item:${uid}`;
+    const payload = { dataUrl, updatedAt: Number(updatedAt) || Date.now() };
+    await idbSet(key, payload);
+    try {
+      await uploadToCloud('item_img', uid, payload);
+      await dequeuePending('item_img', uid);
+      return true;
+    } catch (e) {
+      await enqueuePending({ action: 'put', kind: 'item_img', id: uid });
+      showToast('تم حفظ صورة المادة محلياً وسيتم رفعها للسحابة عند توفر الإنترنت.', 'info');
+      return false;
+    }
+  }
+
+  async function getItemImage(uid, expectedTs = 0) {
+    const key = `item:${uid}`;
+    const cached = await idbGet(key);
+    if (cached && cached.dataUrl && (!expectedTs || Number(cached.updatedAt) >= Number(expectedTs))) {
+      return cached.dataUrl;
+    }
+    try {
+      const remote = await fetchFromCloud('item_img', uid);
+      if (remote && remote.dataUrl) {
+        await idbSet(key, remote);
+        return remote.dataUrl;
+      }
+    } catch (e) {}
+    return cached && cached.dataUrl ? cached.dataUrl : '';
+  }
+
+  async function deleteItemImage(uid) {
+    await idbDel(`item:${uid}`);
+    try {
+      await deleteFromCloud('item_img', uid);
+      await dequeuePending('item_img', uid);
+    } catch (e) {
+      await enqueuePending({ action: 'del', kind: 'item_img', id: uid });
+    }
+  }
+
+  async function saveVoucherPdf(voucherId, metaPayload) {
+    const key = `voucher_pdf:${voucherId}`;
+    await idbSet(key, metaPayload);
+    try {
+      showToast('⏳ جاري رفع ملف السكنر PDF إلى السحابة...', 'info', 2500);
+      await uploadToCloud('voucher_pdf', voucherId, metaPayload);
+      await dequeuePending('voucher_pdf', voucherId);
+      showToast('✅ تم رفع ملف PDF وحفظه بأرشيف الإدخالات أونلاين.', 'ok');
+      return true;
+    } catch (e) {
+      await enqueuePending({ action: 'put', kind: 'voucher_pdf', id: voucherId });
+      showToast('⚠️ حُفظ PDF محلياً وسيُرفع تلقائياً عند استقرار الاتصال بالإنترنت.', 'info', 4200);
+      return false;
+    }
+  }
+
+  async function getVoucherPdf(voucherId, expectedTs = 0) {
+    const key = `voucher_pdf:${voucherId}`;
+    const cached = await idbGet(key);
+    if (cached && cached.dataUrl && (!expectedTs || Number(cached.updatedAt) >= Number(expectedTs))) {
+      return cached;
+    }
+    try {
+      const remote = await fetchFromCloud('voucher_pdf', voucherId);
+      if (remote && remote.dataUrl) {
+        await idbSet(key, remote);
+        return remote;
+      }
+    } catch (e) {}
+    return cached && cached.dataUrl ? cached : null;
+  }
+
+  async function deleteVoucherPdf(voucherId) {
+    await idbDel(`voucher_pdf:${voucherId}`);
+    try {
+      await deleteFromCloud('voucher_pdf', voucherId);
+      await dequeuePending('voucher_pdf', voucherId);
+    } catch (e) {
+      await enqueuePending({ action: 'del', kind: 'voucher_pdf', id: voucherId });
+    }
+  }
+
+  async function flushPending() {
+    if (flushRunning) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    flushRunning = true;
+    try {
+      const q = await getPendingQueue();
+      if (!q.length) return;
+      const remaining = [];
+      for (const op of q) {
+        try {
+          if (op.action === 'del') {
+            await deleteFromCloud(op.kind, op.id);
+          } else {
+            const storeKey = op.kind === 'voucher_pdf' ? `voucher_pdf:${op.id}` : `item:${op.id}`;
+            const payload = await idbGet(storeKey);
+            if (payload && payload.dataUrl) {
+              await uploadToCloud(op.kind, op.id, payload);
+            }
+          }
+        } catch (err) {
+          remaining.push(op);
+        }
+      }
+      await setPendingQueue(remaining);
+    } finally {
+      flushRunning = false;
+    }
+  }
+
+  return {
+    saveItemImage, getItemImage, deleteItemImage,
+    saveVoucherPdf, getVoucherPdf, deleteVoucherPdf,
+    flushPending
+  };
+})();
+
+function flushPendingMediaUploads() {
+  if (cloudConfig.provider === 'firebase' && cloudConfig.url) {
+    MediaStore.flushPending().catch(() => {});
+  }
+}
+
+function compressImageFileToDataUrl(file, maxDim = 480, quality = 0.74) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('تعذر قراءة الصورة'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('ملف الصورة غير مدعوم'));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.max(1, Math.round(w * ratio));
+          h = Math.max(1, Math.round(h * ratio));
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const approxBytes = Math.round((dataUrl.length * 3) / 4);
+        resolve({ dataUrl, size: approxBytes });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleItemImageSelected(event, mode) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  try {
+    const { dataUrl, size } = await compressImageFileToDataUrl(file, 480, 0.74);
+    const previewEl = document.getElementById(mode === 'edit' ? 'editItemImgPreview' : 'newItemImgPreview');
+    const clearBtn = document.getElementById(mode === 'edit' ? 'editItemImgClearBtn' : 'newItemImgClearBtn');
+    const hintEl = document.getElementById(mode === 'edit' ? 'editItemImgHint' : 'newItemImgHint');
+    if (previewEl) previewEl.innerHTML = `<img src="${dataUrl}" alt="معاينة الصورة">`;
+    if (clearBtn) clearBtn.style.display = 'inline-flex';
+    if (hintEl) hintEl.textContent = `تم تجهيز الصورة (${formatFileSize(size)} بعد الضغط التلقائي) ✅`;
+
+    if (mode === 'edit') {
+      pendingEditItemImage = { dataUrl, size, remove: false, changed: true };
+    } else {
+      pendingNewItemImage = { dataUrl, size, changed: true };
+    }
+  } catch (err) {
+    alert('❌ ' + (err && err.message ? err.message : 'تعذر تحميل الصورة.'));
+  } finally {
+    event.target.value = '';
+  }
+}
+
+function clearItemImageSelection(mode) {
+  const previewEl = document.getElementById(mode === 'edit' ? 'editItemImgPreview' : 'newItemImgPreview');
+  const clearBtn = document.getElementById(mode === 'edit' ? 'editItemImgClearBtn' : 'newItemImgClearBtn');
+  const hintEl = document.getElementById(mode === 'edit' ? 'editItemImgHint' : 'newItemImgHint');
+  const inputEl = document.getElementById(mode === 'edit' ? 'editItemImgInput' : 'newItemImgInput');
+  if (previewEl) previewEl.innerHTML = '🖼️';
+  if (clearBtn) clearBtn.style.display = 'none';
+  if (inputEl) inputEl.value = '';
+  if (mode === 'edit') {
+    pendingEditItemImage = { dataUrl: '', size: 0, remove: true, changed: true };
+    if (hintEl) hintEl.textContent = 'سيتم إزالة الصورة عند حفظ التعديلات.';
+  } else {
+    pendingNewItemImage = { dataUrl: '', size: 0, changed: false };
+    if (hintEl) hintEl.textContent = 'لا توجد صورة محددة.';
+  }
+}
+
+const TRANSPARENT_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+function hydrateVisibleItemImages() {
+  const imgs = document.querySelectorAll('img[data-media-uid]');
+  imgs.forEach(img => {
+    if (img.dataset.mediaLoaded === '1') return;
+    const uid = img.dataset.mediaUid;
+    const ts = Number(img.dataset.mediaTs) || 0;
+    img.dataset.mediaLoaded = '1';
+    MediaStore.getItemImage(uid, ts).then(url => {
+      if (url && document.body.contains(img)) {
+        img.src = url;
+        img.classList.remove('is-loading');
+        img.style.display = '';
+      } else if (document.body.contains(img)) {
+        img.style.display = 'none';
+      }
+    }).catch(() => {});
+  });
+}
+
+async function openImageLightbox(uid) {
+  const it = items.find(x => x.uid === uid);
+  if (!it) return;
+  activeLightboxUid = uid;
+  const titleEl = document.getElementById('lightboxTitle');
+  const metaEl = document.getElementById('lightboxMeta');
+  const imgEl = document.getElementById('lightboxImgEl');
+  const editBtn = document.getElementById('lightboxEditBtn');
+  if (titleEl) titleEl.textContent = it.name;
+  const dMeta = DEPT_META[it.dept] || DEPT_META.elec;
+  const pTxt = Number(it.price) > 0 ? formatIQD(it.price) : 'غير محدد';
+  if (metaEl) metaEl.textContent = `${dMeta.icon} ${dMeta.short} • الرصيد: ${Number(it.qty).toLocaleString('en-US')} ${it.unit || 'عدد'} • السعر: ${pTxt}`;
+  if (imgEl) imgEl.src = TRANSPARENT_PX;
+  if (editBtn) {
+    editBtn.onclick = () => {
+      closeImageLightbox();
+      openEditModal(uid);
+    };
+  }
+  document.getElementById('imageLightboxModal').classList.add('open');
+  const url = await MediaStore.getItemImage(uid, it.imgUpdatedAt || 0);
+  if (url && activeLightboxUid === uid && imgEl) {
+    imgEl.src = url;
+  } else if (!url && imgEl) {
+    closeImageLightbox();
+    showToast('الصورة غير متوفرة حالياً (تحقق من الاتصال بالإنترنت).', 'err');
+  }
+}
+
+function closeImageLightbox() {
+  activeLightboxUid = null;
+  document.getElementById('imageLightboxModal').classList.remove('open');
+}
+
+/* ================= PDF SCANNER ARCHIVE HELPERS (INBOUND ONLY, NEVER PRINTED) ================= */
+function updateVoucherPdfUI() {
+  const statusEl = document.getElementById('vbPdfStatusText');
+  const prevBtn = document.getElementById('vbPdfPreviewBtn');
+  const remBtn = document.getElementById('vbPdfRemoveBtn');
+  if (!statusEl) return;
+
+  if (pendingVoucherPdf.mode === 'set' && pendingVoucherPdf.dataUrl) {
+    statusEl.innerHTML = `<span style="color:#065f46;">✅ جاهز للحفظ: <strong>${escapeHtml(pendingVoucherPdf.name)}</strong> (${formatFileSize(pendingVoucherPdf.size)}) — سيُرفع أونلاين بالأرشيف فقط.</span>`;
+    if (prevBtn) prevBtn.style.display = 'inline-flex';
+    if (remBtn) remBtn.style.display = 'inline-flex';
+  } else if (pendingVoucherPdf.mode === 'keep' && pendingVoucherPdf.name) {
+    statusEl.innerHTML = `<span style="color:#1e40af;">📎 المرفق الحالي: <strong>${escapeHtml(pendingVoucherPdf.name)}</strong> (${formatFileSize(pendingVoucherPdf.size)})</span>`;
+    if (prevBtn) prevBtn.style.display = 'inline-flex';
+    if (remBtn) remBtn.style.display = 'inline-flex';
+  } else if (pendingVoucherPdf.mode === 'remove') {
+    statusEl.textContent = '🗑️ ستتم إزالة ملف PDF المرفق عند حفظ التعديلات.';
+    if (prevBtn) prevBtn.style.display = 'none';
+    if (remBtn) remBtn.style.display = 'none';
+  } else {
+    statusEl.textContent = 'لا يوجد ملف PDF مرفق (اختياري • الحد الأقصى 8 ميجابايت • يتزامن أونلاين ولا يظهر بالطباعة).';
+    if (prevBtn) prevBtn.style.display = 'none';
+    if (remBtn) remBtn.style.display = 'none';
+  }
+}
+
+function handleVoucherPdfInputChange(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+  if (!isPdf) {
+    event.target.value = '';
+    return alert('يرجى اختيار ملف بصيغة PDF فقط.');
+  }
+  const MAX_BYTES = 8 * 1024 * 1024;
+  if (file.size > MAX_BYTES) {
+    event.target.value = '';
+    return alert(`حجم الملف (${formatFileSize(file.size)}) أكبر من الحد المسموح (8 ميجابايت). يرجى ضغط ملف السكنر ثم إعادة الإرفاق.`);
+  }
+  const reader = new FileReader();
+  reader.onerror = () => alert('تعذر قراءة ملف PDF.');
+  reader.onload = () => {
+    pendingVoucherPdf = {
+      mode: 'set',
+      name: file.name || 'scan.pdf',
+      size: file.size || 0,
+      dataUrl: reader.result,
+      updatedAt: Date.now()
+    };
+    updateVoucherPdfUI();
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function removePendingVoucherPdf() {
+  const editIdRaw = document.getElementById('vbEditVoucherId').value;
+  if (editIdRaw && pendingVoucherPdf.mode === 'keep') {
+    pendingVoucherPdf = { mode: 'remove', name: '', size: 0, dataUrl: '', updatedAt: 0 };
+  } else {
+    pendingVoucherPdf = { mode: 'none', name: '', size: 0, dataUrl: '', updatedAt: 0 };
+  }
+  const inp = document.getElementById('vbPdfFileInput');
+  if (inp) inp.value = '';
+  updateVoucherPdfUI();
+}
+
+function showPdfDataUrlInModal(dataUrl, filename) {
+  const blob = dataUrlToBlob(dataUrl, 'application/pdf');
+  if (!blob) return alert('تعذر قراءة بيانات ملف PDF.');
+  if (activePdfBlobUrl) {
+    try { URL.revokeObjectURL(activePdfBlobUrl); } catch (e) {}
+  }
+  activePdfBlobUrl = URL.createObjectURL(blob);
+  const titleEl = document.getElementById('pdfPreviewTitle');
+  const iframe = document.getElementById('pdfPreviewIframe');
+  const openBtn = document.getElementById('pdfOpenNewTabBtn');
+  const dlBtn = document.getElementById('pdfDownloadBtn');
+
+  if (titleEl) titleEl.textContent = `📄 ${filename || 'مرفق السكنر.pdf'} (للأرشيف فقط)`;
+  if (iframe) iframe.src = activePdfBlobUrl;
+  if (openBtn) {
+    openBtn.onclick = () => {
+      window.open(activePdfBlobUrl, '_blank', 'noopener');
+    };
+  }
+  if (dlBtn) {
+    dlBtn.onclick = () => {
+      const a = document.createElement('a');
+      a.href = activePdfBlobUrl;
+      a.download = filename || 'voucher-scan.pdf';
+      a.click();
+    };
+  }
+  document.getElementById('pdfPreviewModal').classList.add('open');
+}
+
+function closePdfPreviewModal() {
+  const iframe = document.getElementById('pdfPreviewIframe');
+  if (iframe) iframe.src = 'about:blank';
+  document.getElementById('pdfPreviewModal').classList.remove('open');
+  if (activePdfBlobUrl) {
+    const oldUrl = activePdfBlobUrl;
+    activePdfBlobUrl = '';
+    setTimeout(() => { try { URL.revokeObjectURL(oldUrl); } catch (e) {} }, 300);
+  }
+}
+
+async function previewPendingVoucherPdf() {
+  if (pendingVoucherPdf.mode === 'set' && pendingVoucherPdf.dataUrl) {
+    showPdfDataUrlInModal(pendingVoucherPdf.dataUrl, pendingVoucherPdf.name);
+    return;
+  }
+  const editIdRaw = document.getElementById('vbEditVoucherId').value;
+  if (editIdRaw) {
+    await openVoucherPdf(editIdRaw);
+  }
+}
+
+async function openVoucherPdf(voucherId) {
+  const v = vouchers.find(x => String(x.id) === String(voucherId));
+  if (!v || !v.hasPdf) return alert('لا يوجد ملف سكنر PDF مرفق بهذا الوصل.');
+  showToast('⏳ جاري فتح ملف PDF المرفق...', 'info', 2200);
+  const rec = await MediaStore.getVoucherPdf(v.id, v.pdfUpdatedAt || 0);
+  if (!rec || !rec.dataUrl) {
+    return showToast('❌ تعذر تحميل ملف PDF (تأكد من الاتصال بالإنترنت).', 'err', 4000);
+  }
+  showPdfDataUrlInModal(rec.dataUrl, rec.name || v.pdfName || `${v.number}.pdf`);
+}
+
+async function downloadVoucherPdf(voucherId) {
+  const v = vouchers.find(x => String(x.id) === String(voucherId));
+  if (!v || !v.hasPdf) return alert('لا يوجد ملف PDF مرفق بهذا الوصل.');
+  showToast('⏳ جاري تجهيز الملف للتحميل...', 'info', 2200);
+  const rec = await MediaStore.getVoucherPdf(v.id, v.pdfUpdatedAt || 0);
+  if (!rec || !rec.dataUrl) {
+    return showToast('❌ تعذر تحميل ملف PDF (تأكد من الاتصال بالإنترنت).', 'err', 4000);
+  }
+  const blob = dataUrlToBlob(rec.dataUrl, 'application/pdf');
+  if (!blob) return;
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = blobUrl;
+  a.download = rec.name || v.pdfName || `${v.number}.pdf`;
+  a.click();
+  setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 1500);
 }
 
 /* ================= CLOUD SYNC ENGINE ================= */
@@ -3200,7 +4373,8 @@ async function pushStateToCloud() {
     categoriesByDept,
     units,
     customColors,
-    savedParties,
+    savedSuppliers,
+    savedReceivers,
     savedPurchasers,
     items,
     vouchers,
@@ -3258,7 +4432,13 @@ async function pullStateFromCloud() {
       if (remote.categoriesByDept) categoriesByDept = remote.categoriesByDept;
       if (Array.isArray(remote.units)) units = remote.units;
       if (remote.customColors) customColors = remote.customColors;
-      if (Array.isArray(remote.savedParties)) savedParties = remote.savedParties;
+      const remoteParties = deriveSuppliersAndReceivers(
+        Array.isArray(remote.savedSuppliers) ? remote.savedSuppliers : null,
+        Array.isArray(remote.savedReceivers) ? remote.savedReceivers : null,
+        vouchers
+      );
+      savedSuppliers = remoteParties.supList;
+      savedReceivers = remoteParties.recList;
       if (Array.isArray(remote.savedPurchasers)) savedPurchasers = remote.savedPurchasers;
       if (remote.settings) {
         settings = Object.assign({}, DEFAULT_SETTINGS, remote.settings);
@@ -3273,6 +4453,7 @@ async function pullStateFromCloud() {
       return;
     }
 
+    flushPendingMediaUploads();
     const nowTime = new Date().toLocaleTimeString('ar-IQ');
     const hintEl = document.getElementById('syncTimeHint');
     if (hintEl) hintEl.textContent = `آخر تحديث سحابي: ${nowTime}`;
@@ -3284,6 +4465,7 @@ async function pullStateFromCloud() {
 
 window.addEventListener('online', () => {
   updateConnectionStatus('checking');
+  flushPendingMediaUploads();
   pullStateFromCloud();
 });
 
@@ -3421,6 +4603,10 @@ function applyRolePermissionsUI() {
   if (auditTab) {
     auditTab.style.display = isAdmin ? 'inline-flex' : 'none';
   }
+  const zeroBtn = document.getElementById('zeroQtyBtn');
+  if (zeroBtn) zeroBtn.style.display = isAdmin ? '' : 'none';
+  const resetBox = document.getElementById('backupFactoryResetBox');
+  if (resetBox) resetBox.style.display = isAdmin ? '' : 'none';
   const iosAuditBtn = document.getElementById('iosSheetAuditBtn');
   const iosSetBtn = document.getElementById('iosSheetSettingsBtn');
   if (iosAuditBtn) iosAuditBtn.style.display = isAdmin ? 'flex' : 'none';
@@ -3746,11 +4932,17 @@ function renderInstantSearchPanel(q, filtered) {
       ? `<span class="instant-price-pill">${formatIQD(priceNum)}</span>`
       : `<span class="instant-price-pill no-price">السعر غير محدد</span>`;
     const catHint = it.category ? ` • ${escapeHtml(it.category)}` : '';
+    const thumbHtml = it.hasImage
+      ? `<img class="instant-item-thumb is-loading" src="${TRANSPARENT_PX}" data-media-uid="${escapeHtml(it.uid)}" data-media-ts="${it.imgUpdatedAt || 0}" alt="${escapeHtml(it.name)}" onclick="openImageLightbox('${it.uid}')" title="عرض صورة المادة">`
+      : '';
     return `
       <div class="instant-item-card">
-        <div>
-          <div class="instant-item-title">${formatColoredName(it.name)}</div>
-          <div class="instant-item-sub">${dMeta.icon} ${dMeta.short}${catHint} • الرصيد: <strong>${Number(it.qty).toLocaleString('en-US')}</strong> ${escapeHtml(it.unit || 'عدد')}</div>
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+          ${thumbHtml}
+          <div style="min-width:0;">
+            <div class="instant-item-title">${formatColoredName(it.name)}</div>
+            <div class="instant-item-sub">${dMeta.icon} ${dMeta.short}${catHint} • الرصيد: <strong>${Number(it.qty).toLocaleString('en-US')}</strong> ${escapeHtml(it.unit || 'عدد')}</div>
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
           ${priceHtml}
@@ -3878,22 +5070,35 @@ function renderTable() {
 
       const seqDisplay = activeDept === 'ALL' ? (idx + 1) : (it.seq || (idx + 1));
 
+      const cardThumbHtml = it.hasImage
+        ? `<img class="pic-thumb-img is-loading" src="${TRANSPARENT_PX}" data-media-uid="${escapeHtml(it.uid)}" data-media-ts="${it.imgUpdatedAt || 0}" alt="${escapeHtml(it.name)}" onclick="openImageLightbox('${it.uid}')" title="اضغط لتكبير الصورة">`
+        : '';
+      const addPhotoMiniBtn = !it.hasImage
+        ? `<button type="button" class="pic-add-photo-btn" onclick="openEditModal('${it.uid}')" title="إرفاق صورة للمادة">📷 صورة</button>`
+        : '';
+
       return `<article class="pro-item-card ${cardStateClass}">
         <div>
           <div class="pic-header">
             <div class="pic-head-right">
               <span class="pic-seq">#${String(seqDisplay).padStart(2, '0')}</span>
               <span class="dept-badge ${dMeta.badgeClass}" style="font-size:0.74rem;padding:2px 8px;">${dMeta.icon} ${dMeta.short}</span>
+              ${addPhotoMiniBtn}
             </div>
             ${statusPill}
           </div>
 
           <div class="pic-title-box" style="margin-top:8px;">
-            <div class="pic-title">${formatColoredName(it.name)}</div>
-            <div class="pic-tags">
-              <span class="pic-chip">📁 ${escapeHtml(it.category || 'عام')}</span>
-              ${colorChip}
-              <span class="pic-chip">📦 ${escapeHtml(it.unit || 'عدد')}</span>
+            <div class="pic-title-row">
+              <div style="min-width:0;flex:1;">
+                <div class="pic-title">${formatColoredName(it.name)}</div>
+                <div class="pic-tags">
+                  <span class="pic-chip">📁 ${escapeHtml(it.category || 'عام')}</span>
+                  ${colorChip}
+                  <span class="pic-chip">📦 ${escapeHtml(it.unit || 'عدد')}</span>
+                </div>
+              </div>
+              ${cardThumbHtml}
             </div>
           </div>
         </div>
@@ -3922,6 +5127,7 @@ function renderTable() {
         </div>
       </article>`;
     }).join('');
+    hydrateVisibleItemImages();
     return;
   }
 
@@ -3947,7 +5153,7 @@ function renderTable() {
     return `<tr>
       <td data-label="التسلسل" style="color:var(--text-muted);font-weight:700;">${seqDisplay}</td>
       <td data-label="القسم"><span class="dept-badge ${dMeta.badgeClass}">${dMeta.icon} ${dMeta.short}</span></td>
-      <td class="mobile-card-title" style="font-weight:700;">${formatColoredName(it.name)}</td>
+      <td class="mobile-card-title" style="font-weight:700;"><div class="tbl-name-flex">${it.hasImage ? `<img class="tbl-thumb-img is-loading" src="${TRANSPARENT_PX}" data-media-uid="${escapeHtml(it.uid)}" data-media-ts="${it.imgUpdatedAt || 0}" alt="${escapeHtml(it.name)}" onclick="openImageLightbox('${it.uid}')" title="عرض صورة المادة">` : ''}<span>${formatColoredName(it.name)}</span></div></td>
       <td data-label="التصنيف"><span class="badge-cat">${escapeHtml(it.category || '—')}</span></td>
       <td data-label="اللون">${colorBadge}</td>
       <td data-label="الوحدة" style="color:var(--text-muted);font-size:0.83rem;font-weight:700;">${escapeHtml(it.unit || 'عدد')}</td>
@@ -3964,6 +5170,7 @@ function renderTable() {
       </td>
     </tr>`;
   }).join('');
+  hydrateVisibleItemImages();
 }
 
 function switchTab(t) {
@@ -3980,15 +5187,29 @@ function switchTab(t) {
   if (t === 'audit' && activeRole === 'admin') renderAuditTable();
 }
 
-/* ================= SAVED PARTIES & PURCHASERS ================= */
+/* ================= SAVED SUPPLIERS (IN), RECEIVERS (OUT) & PURCHASERS ================= */
 function refreshSavedDatalists() {
-  const partyListEl = document.getElementById('savedPartiesList');
+  const supListEl = document.getElementById('savedSuppliersList');
+  const recListEl = document.getElementById('savedReceiversList');
   const purchListEl = document.getElementById('savedPurchasersList');
-  const allParties = [...new Set([...savedParties, ...vouchers.map(v => v.party).filter(Boolean)])];
-  const allPurchasers = [...new Set([...savedPurchasers, ...vouchers.map(v => v.purchaser).filter(Boolean)])];
 
-  if (partyListEl) {
-    partyListEl.innerHTML = allParties.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
+  const allSuppliers = uniqueCleanNames(
+    [...savedSuppliers, ...vouchers.filter(v => v && v.type === 'in').map(v => v.party)],
+    ['مجهز خارجي', 'جهة مستفيدة']
+  );
+  const allReceivers = uniqueCleanNames(
+    [...savedReceivers, ...vouchers.filter(v => v && v.type === 'out').map(v => v.party)],
+    ['مجهز خارجي', 'جهة مستفيدة']
+  );
+  const allPurchasers = uniqueCleanNames(
+    [...savedPurchasers, ...vouchers.filter(v => v && v.type === 'in').map(v => v.purchaser)]
+  );
+
+  if (supListEl) {
+    supListEl.innerHTML = allSuppliers.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
+  }
+  if (recListEl) {
+    recListEl.innerHTML = allReceivers.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
   }
   if (purchListEl) {
     purchListEl.innerHTML = allPurchasers.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
@@ -3997,13 +5218,23 @@ function refreshSavedDatalists() {
 
 function saveCurrentPartyToList() {
   const val = document.getElementById('vbPartyInput').value.trim();
-  if (!val) return alert('اكتب اسم المورد أو الجهة أولاً ثم اضغط حفظ.');
-  if (!savedParties.includes(val)) {
-    savedParties.push(val);
-    saveAll(true);
-    refreshSavedDatalists();
+  const isIn = currentVoucherType === 'in';
+  if (!val) return alert(isIn ? 'اكتب اسم المورد أولاً ثم اضغط حفظ.' : 'اكتب اسم المستلم أولاً ثم اضغط حفظ.');
+  if (isIn) {
+    if (!savedSuppliers.includes(val)) {
+      savedSuppliers.push(val);
+      saveAll(true);
+      refreshSavedDatalists();
+    }
+    showToast(`✅ تم حفظ "${val}" في قائمة الموردين (الإدخال) بنجاح.`, 'ok');
+  } else {
+    if (!savedReceivers.includes(val)) {
+      savedReceivers.push(val);
+      saveAll(true);
+      refreshSavedDatalists();
+    }
+    showToast(`✅ تم حفظ "${val}" في قائمة المستلمين (الإخراج) بنجاح.`, 'ok');
   }
-  alert(`تم حفظ "${val}" في قائمة الموردين/الجهات بنجاح!`);
 }
 
 function saveCurrentPurchaserToList() {
@@ -4033,24 +5264,7 @@ function nextVoucherNumber(type, dept) {
 
 function formatUnitShortEn(unit) {
   const raw = String(unit || '').trim();
-  if (!raw) return 'QTY';
-  const map = {
-    'عدد': 'QTY',
-    'قطعة': 'PCS',
-    'متر': 'M',
-    'لفة': 'ROLL',
-    'صندوق': 'BOX',
-    'كيس': 'BAG',
-    'لتر': 'LTR',
-    'كغم': 'KG',
-    'كيلو': 'KG',
-    'طن': 'TON',
-    'سيت': 'SET',
-    'طقم': 'SET'
-  };
-  if (map[raw]) return map[raw];
-  if (/^[A-Za-z0-9._-]+$/.test(raw)) return raw.toUpperCase();
-  return 'QTY';
+  return raw || 'عدد';
 }
 
 function formatIQD(amount) {
@@ -4107,7 +5321,7 @@ function buildVoucherItemOptionsHtml(dept, preselectUid = null, filterQuery = ''
     const uShort = formatUnitShortEn(x.unit);
     const pNum = Number(x.price) || 0;
     const priceTag = pNum > 0 ? ` | السعر: ${pNum.toLocaleString('en-US')} د.ع` : '';
-    return `<option value="${x.uid}" ${preselectUid === x.uid ? 'selected' : ''}>${escapeHtml(x.name)} (${x.qty} ${uShort}${priceTag})</option>`;
+    return `<option value="${x.uid}" ${preselectUid === x.uid ? 'selected' : ''}>${escapeHtml(x.name)} (${x.qty} ${escapeHtml(uShort)}${priceTag})</option>`;
   }).join('');
 }
 
@@ -4154,8 +5368,15 @@ function openVoucherBuilder(type, preselectUid = null) {
   deptSel.value = targetDept;
 
   document.getElementById('vbNumberBadge').textContent = nextVoucherNumber(type, targetDept);
+  const partyInp = document.getElementById('vbPartyInput');
+  const savePartyBtn = document.getElementById('vbSavePartyBtn');
   document.getElementById('vbPartyLabel').textContent = isIn ? 'الجهة المجهزة / المورد' : 'اسم المستلم / الجهة المستفيدة';
-  document.getElementById('vbPartyInput').value = '';
+  if (partyInp) {
+    partyInp.value = '';
+    partyInp.setAttribute('list', isIn ? 'savedSuppliersList' : 'savedReceiversList');
+    partyInp.placeholder = isIn ? 'اكتب أو اختر من قائمة الموردين المحفوظين...' : 'اكتب أو اختر من قائمة المستلمين المحفوظين...';
+  }
+  if (savePartyBtn) savePartyBtn.textContent = isIn ? '+ حفظ المورد' : '+ حفظ المستلم';
   document.getElementById('vbProjectInput').value = settings.projectName || DEFAULT_SETTINGS.projectName;
   document.getElementById('vbNotesInput').value = '';
 
@@ -4166,6 +5387,13 @@ function openVoucherBuilder(type, preselectUid = null) {
 
   const feesRow = document.getElementById('vbInboundFeesRow');
   if (feesRow) feesRow.style.display = isIn ? 'grid' : 'none';
+
+  const pdfRow = document.getElementById('vbInboundPdfRow');
+  if (pdfRow) pdfRow.style.display = isIn ? 'flex' : 'none';
+  pendingVoucherPdf = { mode: 'none', name: '', size: 0, dataUrl: '', updatedAt: 0 };
+  const pdfInpEl = document.getElementById('vbPdfFileInput');
+  if (pdfInpEl) pdfInpEl.value = '';
+  updateVoucherPdfUI();
 
   const breakdownBar = document.getElementById('vbInboundSummaryBreakdown');
   if (breakdownBar) breakdownBar.style.display = isIn ? 'grid' : 'none';
@@ -4211,8 +5439,15 @@ function openEditVoucherModal(voucherId) {
   deptSel.disabled = true;
 
   document.getElementById('vbNumberBadge').textContent = v.number;
+  const partyInp = document.getElementById('vbPartyInput');
+  const savePartyBtn = document.getElementById('vbSavePartyBtn');
   document.getElementById('vbPartyLabel').textContent = isIn ? 'الجهة المجهزة / المورد' : 'اسم المستلم / الجهة المستفيدة';
-  document.getElementById('vbPartyInput').value = v.party || '';
+  if (partyInp) {
+    partyInp.value = v.party || '';
+    partyInp.setAttribute('list', isIn ? 'savedSuppliersList' : 'savedReceiversList');
+    partyInp.placeholder = isIn ? 'اكتب أو اختر من قائمة الموردين المحفوظين...' : 'اكتب أو اختر من قائمة المستلمين المحفوظين...';
+  }
+  if (savePartyBtn) savePartyBtn.textContent = isIn ? '+ حفظ المورد' : '+ حفظ المستلم';
   document.getElementById('vbProjectInput').value = v.project || settings.projectName || DEFAULT_SETTINGS.projectName;
   document.getElementById('vbNotesInput').value = v.notes || '';
 
@@ -4224,6 +5459,23 @@ function openEditVoucherModal(voucherId) {
 
   const feesRow = document.getElementById('vbInboundFeesRow');
   if (feesRow) feesRow.style.display = isIn ? 'grid' : 'none';
+
+  const pdfRow = document.getElementById('vbInboundPdfRow');
+  if (pdfRow) pdfRow.style.display = isIn ? 'flex' : 'none';
+  if (isIn && v.hasPdf) {
+    pendingVoucherPdf = {
+      mode: 'keep',
+      name: v.pdfName || `${v.number}.pdf`,
+      size: Number(v.pdfSize) || 0,
+      dataUrl: '',
+      updatedAt: Number(v.pdfUpdatedAt) || 0
+    };
+  } else {
+    pendingVoucherPdf = { mode: 'none', name: '', size: 0, dataUrl: '', updatedAt: 0 };
+  }
+  const pdfInpEl = document.getElementById('vbPdfFileInput');
+  if (pdfInpEl) pdfInpEl.value = '';
+  updateVoucherPdfUI();
 
   const breakdownBar = document.getElementById('vbInboundSummaryBreakdown');
   if (breakdownBar) breakdownBar.style.display = isIn ? 'grid' : 'none';
@@ -4277,7 +5529,10 @@ function addVoucherLine(preselectUid = null, presetQty = 1, presetPrice = null) 
 
   row.innerHTML = `
     <div class="vb-item-picker-wrap">
-      <input type="text" class="vb-item-search" placeholder="🔍 اكتب للبحث عن مادة..." oninput="filterVoucherLineOptions(this)">
+      <div class="vb-search-add-row">
+        <input type="text" class="vb-item-search" placeholder="🔍 اكتب للبحث عن مادة..." oninput="filterVoucherLineOptions(this)">
+        <button type="button" class="vb-inline-new-btn" onclick="openAddModalFromVoucher(this.closest('.v-line-row'))" title="إضافة مادة جديدة وإدراجها في هذا السطر">+ مادة</button>
+      </div>
       <select class="select vb-item-sel" onchange="onVoucherItemSelect(this)">${optionsHtml}</select>
     </div>
     <input type="number" class="input vb-qty-inp" min="1" value="${presetQty}" placeholder="العدد" oninput="recalcVoucherTotals()">
@@ -4424,14 +5679,19 @@ function saveVoucher(shouldPrint) {
   const partyVal = document.getElementById('vbPartyInput').value.trim() || (isIn ? 'مجهز خارجي' : 'جهة مستفيدة');
   const projectVal = document.getElementById('vbProjectInput').value.trim() || settings.projectName || DEFAULT_SETTINGS.projectName;
 
-  if (partyVal && partyVal !== 'مجهز خارجي' && partyVal !== 'جهة مستفيدة' && !savedParties.includes(partyVal)) {
-    savedParties.push(partyVal);
+  if (partyVal && partyVal !== 'مجهز خارجي' && partyVal !== 'جهة مستفيدة') {
+    if (isIn) {
+      if (!savedSuppliers.includes(partyVal)) savedSuppliers.push(partyVal);
+    } else {
+      if (!savedReceivers.includes(partyVal)) savedReceivers.push(partyVal);
+    }
   }
   if (purchaserVal && !savedPurchasers.includes(purchaserVal)) {
     savedPurchasers.push(purchaserVal);
   }
 
   let targetVoucherId = null;
+  let pdfAction = null;
 
   if (isEditing && existingVoucher) {
     const oldSummary = `${existingVoucher.lines.length} آيتم (الجهة: ${existingVoucher.party} | تاريخ الإدخال: ${existingVoucher.entryDateDisplay || existingVoucher.date})`;
@@ -4454,6 +5714,23 @@ function saveVoucher(shouldPrint) {
     existingVoucher.lastEditedBy = getCurrentActorDisplay();
     existingVoucher.lastEditedAt = formatNowDateTime();
 
+    if (isIn) {
+      if (pendingVoucherPdf.mode === 'set' && pendingVoucherPdf.dataUrl) {
+        const ts = Date.now();
+        existingVoucher.hasPdf = true;
+        existingVoucher.pdfName = pendingVoucherPdf.name || `${existingVoucher.number}.pdf`;
+        existingVoucher.pdfSize = Number(pendingVoucherPdf.size) || 0;
+        existingVoucher.pdfUpdatedAt = ts;
+        pdfAction = { op: 'put', id: existingVoucher.id, payload: { name: existingVoucher.pdfName, size: existingVoucher.pdfSize, dataUrl: pendingVoucherPdf.dataUrl, updatedAt: ts } };
+      } else if (pendingVoucherPdf.mode === 'remove') {
+        existingVoucher.hasPdf = false;
+        existingVoucher.pdfName = '';
+        existingVoucher.pdfSize = 0;
+        existingVoucher.pdfUpdatedAt = 0;
+        pdfAction = { op: 'del', id: existingVoucher.id };
+      }
+    }
+
     targetVoucherId = existingVoucher.id;
     recordAuditEvent(
       'edit',
@@ -4461,8 +5738,11 @@ function saveVoucher(shouldPrint) {
       `تم تعديل بيانات الوصل من [${oldSummary}] إلى [${newSummary}]`
     );
   } else {
+    const newId = Date.now();
+    const hasNewPdf = Boolean(isIn && pendingVoucherPdf.mode === 'set' && pendingVoucherPdf.dataUrl);
+    const pdfTs = hasNewPdf ? Date.now() : 0;
     const voucher = {
-      id: Date.now(),
+      id: newId,
       dept,
       number: nextVoucherNumber(currentVoucherType, dept),
       type: currentVoucherType,
@@ -4480,13 +5760,28 @@ function saveVoucher(shouldPrint) {
       discountAmount: discountAmount,
       totalAmount: netGrandTotalIQD,
       notes: notesVal,
+      hasPdf: hasNewPdf,
+      pdfName: hasNewPdf ? (pendingVoucherPdf.name || 'scan.pdf') : '',
+      pdfSize: hasNewPdf ? (Number(pendingVoucherPdf.size) || 0) : 0,
+      pdfUpdatedAt: pdfTs,
       lines: voucherLines
     };
     vouchers.unshift(voucher);
-    targetVoucherId = voucher.id;
+    targetVoucherId = newId;
+    if (hasNewPdf) {
+      pdfAction = { op: 'put', id: newId, payload: { name: voucher.pdfName, size: voucher.pdfSize, dataUrl: pendingVoucherPdf.dataUrl, updatedAt: pdfTs } };
+    }
   }
 
+  pendingVoucherPdf = { mode: 'none', name: '', size: 0, dataUrl: '', updatedAt: 0 };
   saveAll(true);
+  if (pdfAction) {
+    if (pdfAction.op === 'put') {
+      MediaStore.saveVoucherPdf(pdfAction.id, pdfAction.payload);
+    } else if (pdfAction.op === 'del') {
+      MediaStore.deleteVoucherPdf(pdfAction.id);
+    }
+  }
   closeModals();
   renderTable();
   renderVouchersTable();
@@ -4517,6 +5812,7 @@ function cancelVoucher(voucherId) {
     `تم حذف الوصل بالكامل وعكس أرصدة (${v.lines.length} آيتم / إجمالي العدد: ${totalQty.toLocaleString('en-US')}) — الجهة: ${v.party}`
   );
 
+  if (v.hasPdf) MediaStore.deleteVoucherPdf(v.id);
   vouchers = vouchers.filter(x => x.id !== voucherId);
   saveAll(true);
   renderTable();
@@ -4544,6 +5840,7 @@ function cancelAllVouchers() {
       `حذف جماعي للوصل وعكس (${v.lines.length} آيتم / إجمالي العدد: ${totalQty.toLocaleString('en-US')}) — الجهة: ${v.party}`
     );
   }
+  scoped.forEach(v => { if (v.hasPdf && canEditDept(v.dept)) MediaStore.deleteVoucherPdf(v.id); });
   const scopedIds = new Set(scoped.map(v => v.id));
   vouchers = vouchers.filter(v => !scopedIds.has(v.id));
   saveAll(true);
@@ -4602,12 +5899,17 @@ function renderVouchersTable() {
       ? `<div style="font-size:0.76rem;color:#065f46;font-weight:800;" dir="ltr">${formatIQD(totalIQD)}</div>`
       : '';
 
+    const pdfArchiveBtn = (v.type === 'in' && v.hasPdf)
+      ? `<div><button type="button" class="pdf-chip-btn no-print" onclick="openVoucherPdf(${v.id})" title="فتح سكنر PDF المرفق (${escapeHtml(v.pdfName || 'document.pdf')})">📄 سكنر PDF</button></div>`
+      : '';
+    const partyRolePrefix = v.type === 'in' ? 'المورد:' : 'المستلم:';
+
     return `<tr>
-      <td class="mobile-card-title" style="font-weight:800;color:var(--gold-dark);justify-content:space-between;" dir="ltr"><span>${v.number}${editedBadge}</span>${badge}</td>
+      <td class="mobile-card-title" style="font-weight:800;color:var(--gold-dark);justify-content:space-between;" dir="ltr"><span>${v.number}${editedBadge}${pdfArchiveBtn}</span>${badge}</td>
       <td data-label="القسم"><span class="dept-badge ${dMeta.badgeClass}">${dMeta.icon} ${dMeta.short}</span></td>
       <td data-label="نوع السند">${badge}</td>
       <td data-label="تاريخ الادخال"><span class="entry-date-badge" dir="ltr" lang="en" style="font-family: 'Segoe UI', Arial, sans-serif;">${escapeHtml(entryDateText)}</span></td>
-      <td data-label="الجهة / المستلم" style="font-weight:700;"><div>${escapeHtml(v.party)} <div style="font-size:0.75rem;color:var(--gold-dark);">الأداري: ${escapeHtml(v.keeper)}</div>${notePreview}</div></td>
+      <td data-label="${v.type === 'in' ? 'المورد' : 'المستلم'}" style="font-weight:700;"><div><span style="font-size:0.72rem;color:var(--text-muted);font-weight:800;">${partyRolePrefix}</span> ${escapeHtml(v.party)} <div style="font-size:0.75rem;color:var(--gold-dark);">الأداري: ${escapeHtml(v.keeper)}</div>${notePreview}</div></td>
       <td data-label="عدد الآيتمات" style="font-weight:700;">${v.lines.length} آيتم</td>
       <td data-label="المجموع" class="qty-cell"><div>${totalQty.toLocaleString('en-US')}${totalPriceHint}</div></td>
       <td>
@@ -4697,7 +5999,7 @@ function openViewVoucherModal(voucherId) {
     <tr>
       <td style="text-align:center;font-weight:700;">${idx + 1}</td>
       <td style="font-weight:700;text-align:right;">${formatColoredName(l.itemName)}</td>
-      <td style="text-align:center;font-weight:800;">${unitEn}</td>
+      <td style="text-align:center;font-weight:800;">${escapeHtml(unitEn)}</td>
       <td style="text-align:center;font-weight:800;color:var(--navy);">${Number(l.qty).toLocaleString('en-US')}</td>
       <td style="text-align:center;font-weight:700;color:#475569;" dir="ltr">${formatIQD(uPrice)}</td>
       <td style="text-align:center;font-weight:800;color:#065f46;" dir="ltr">${formatIQD(lSum)}</td>
@@ -4784,6 +6086,18 @@ function openViewVoucherModal(voucherId) {
       <strong style="color:var(--navy);">📝 ملاحظات:</strong>
       <span style="color:#1e293b;font-weight:700;">${v.notes ? escapeHtml(v.notes) : 'لا توجد ملاحظات'}</span>
     </div>
+    ${(isIn && v.hasPdf) ? `
+      <div class="pdf-view-card no-print">
+        <div>
+          <div style="font-size:0.86rem;font-weight:800;color:#1e3a8a;">📄 مرفق سكنر الفاتورة (PDF — محفوظ بالأرشيف فقط، لا يظهر بالطباعة)</div>
+          <div style="font-size:0.78rem;color:#334155;font-weight:700;margin-top:2px;">${escapeHtml(v.pdfName || v.number + '.pdf')} ${v.pdfSize ? '• ' + formatFileSize(v.pdfSize) : ''}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-backup" style="padding:6px 12px;font-size:0.78rem;" onclick="openVoucherPdf(${v.id})">👁️ فتح / معاينة</button>
+          <button type="button" class="btn btn-gold" style="padding:6px 12px;font-size:0.78rem;" onclick="downloadVoucherPdf(${v.id})">⬇️ تحميل PDF</button>
+        </div>
+      </div>
+    ` : ''}
   `;
 
   document.getElementById('vvPrintBtn').onclick = () => {
@@ -4814,7 +6128,7 @@ function buildOfficialVoucherHtml(v) {
     <tr>
       <td style="text-align:center;font-weight:700;">${idx + 1}</td>
       <td style="font-weight:800;">${escapeHtml(l.itemName)}</td>
-      <td style="text-align:center;font-weight:800;">${unitEn}</td>
+      <td style="text-align:center;font-weight:800;">${escapeHtml(unitEn)}</td>
       <td style="text-align:center;font-weight:800;">${Number(l.qty).toLocaleString('en-US')}</td>
       <td style="text-align:center;font-weight:700;" dir="ltr">${formatIQD(uPrice)}</td>
       <td style="text-align:center;font-weight:800;" dir="ltr">${formatIQD(lSum)}</td>
@@ -4953,12 +6267,61 @@ function buildOfficialVoucherHtml(v) {
   `;
 }
 
+function applyPrintScaleSettings(scalePct, spacePct) {
+  printScalePct = Math.min(160, Math.max(75, Number(scalePct) || 100));
+  printSpacePct = Math.min(160, Math.max(80, Number(spacePct) || 100));
+  localStorage.setItem(STORAGE_KEYS.PRINT_SCALE, String(printScalePct));
+  localStorage.setItem(STORAGE_KEYS.PRINT_SPACE, String(printSpacePct));
+
+  const scaleFactor = (printScalePct / 100).toFixed(3);
+  const spaceFactor = (printSpacePct / 100).toFixed(3);
+  document.documentElement.style.setProperty('--vp-scale', scaleFactor);
+  document.documentElement.style.setProperty('--vp-space', spaceFactor);
+
+  ['printArea', 'printRoot'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.setProperty('--vp-scale', scaleFactor);
+      el.style.setProperty('--vp-space', spaceFactor);
+    }
+  });
+
+  const sr = document.getElementById('printScaleRange');
+  const sp = document.getElementById('printSpaceRange');
+  const sv = document.getElementById('printScaleVal');
+  const spv = document.getElementById('printSpaceVal');
+  if (sr) sr.value = String(printScalePct);
+  if (sp) sp.value = String(printSpacePct);
+  if (sv) sv.textContent = `${printScalePct}%`;
+  if (spv) spv.textContent = `${printSpacePct}%`;
+
+  document.querySelectorAll('#printScalePresets .print-preset-btn[data-scale]').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.scale) === printScalePct);
+  });
+}
+
+function onPrintControlChange() {
+  const sr = document.getElementById('printScaleRange');
+  const sp = document.getElementById('printSpaceRange');
+  applyPrintScaleSettings(sr ? sr.value : 100, sp ? sp.value : 100);
+}
+
+function setPrintScalePreset(pct) {
+  const sp = document.getElementById('printSpaceRange');
+  applyPrintScaleSettings(pct, sp ? sp.value : printSpacePct);
+}
+
+function resetPrintScaleControls() {
+  applyPrintScaleSettings(100, 100);
+}
+
 function openPrintPreview(voucherId) {
   const v = vouchers.find(x => x.id === voucherId);
   if (!v) return;
-  const html = buildOfficialVoucherHtml(v);
-  document.getElementById('printArea').innerHTML = html;
-  document.getElementById('printRoot').innerHTML = html;
+  applyPrintScaleSettings(printScalePct, printSpacePct);
+  const voucherHtml = buildOfficialVoucherHtml(v);
+  document.getElementById('printArea').innerHTML = voucherHtml;
+  document.getElementById('printRoot').innerHTML = voucherHtml;
   document.getElementById('printPreviewModal').classList.add('open');
 }
 
@@ -4968,6 +6331,7 @@ function executePrintNow() {
     alert('لا يوجد وصل جاهز للطباعة.');
     return;
   }
+  applyPrintScaleSettings(printScalePct, printSpacePct);
   const printRoot = document.getElementById('printRoot');
   printRoot.innerHTML = previewHtml;
   setTimeout(() => {
@@ -5062,7 +6426,37 @@ function updateCustomColorPreview(nameInputId, hexInputId, previewId) {
   pill.textContent = nameVal;
 }
 
+function resetNewItemImageUI() {
+  pendingNewItemImage = { dataUrl: '', size: 0, changed: false };
+  const p = document.getElementById('newItemImgPreview');
+  const c = document.getElementById('newItemImgClearBtn');
+  const h = document.getElementById('newItemImgHint');
+  const inp = document.getElementById('newItemImgInput');
+  if (p) p.innerHTML = '🖼️';
+  if (c) c.style.display = 'none';
+  if (h) h.textContent = 'لا توجد صورة محددة.';
+  if (inp) inp.value = '';
+}
+
+function closeAddModal() {
+  document.getElementById('addModal').classList.remove('open');
+  openedAddFromVoucher = false;
+  voucherAddTargetRow = null;
+  const hint = document.getElementById('newItemVoucherHint');
+  if (hint) hint.classList.remove('visible');
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('open');
+  pendingEditItemImage = { dataUrl: '', size: 0, remove: false, changed: false };
+}
+
 function openAddModal() {
+  openedAddFromVoucher = false;
+  voucherAddTargetRow = null;
+  const hint = document.getElementById('newItemVoucherHint');
+  if (hint) hint.classList.remove('visible');
+
   const targetDept = activeDept === 'ALL' ? 'elec' : activeDept;
   if (!canEditDept(targetDept)) return alert('ليس لديك صلاحية إضافة مواد لهذا القسم.');
   document.getElementById('newItemDept').value = targetDept;
@@ -5074,8 +6468,52 @@ function openAddModal() {
   document.getElementById('newCatCustomBox').classList.remove('visible');
   document.getElementById('newUnitCustomBox').classList.remove('visible');
   document.getElementById('newColorCustomBox').classList.remove('visible');
+  resetNewItemImageUI();
   updateColorPreviewFromSelect('newItemColor', 'newColorPreview');
   document.getElementById('addModal').classList.add('open');
+}
+
+function openAddModalFromVoucher(targetRow = null) {
+  const vDept = document.getElementById('vbDeptSelect').value;
+  if (!canEditDept(vDept)) return alert('ليس لديك صلاحية إضافة مواد لهذا القسم.');
+
+  openedAddFromVoucher = true;
+  voucherAddTargetRow = targetRow || null;
+  const hint = document.getElementById('newItemVoucherHint');
+  if (hint) hint.classList.add('visible');
+
+  let prefill = '';
+  if (targetRow) {
+    const sInp = targetRow.querySelector('.vb-item-search');
+    if (sInp && sInp.value.trim()) prefill = sInp.value.trim();
+  }
+
+  document.getElementById('newItemDept').value = vDept;
+  populateCategoryAndUnitDropdowns('new');
+  document.getElementById('newItemName').value = prefill;
+  document.getElementById('newItemQty').value = '0';
+  document.getElementById('newItemPrice').value = '';
+  document.getElementById('newItemColor').value = '';
+  document.getElementById('newCatCustomBox').classList.remove('visible');
+  document.getElementById('newUnitCustomBox').classList.remove('visible');
+  document.getElementById('newColorCustomBox').classList.remove('visible');
+  resetNewItemImageUI();
+  updateColorPreviewFromSelect('newItemColor', 'newColorPreview');
+  document.getElementById('addModal').classList.add('open');
+  setTimeout(() => document.getElementById('newItemName').focus(), 60);
+}
+
+function refreshVoucherLineDropdownsPreservingSelection() {
+  const dept = document.getElementById('vbDeptSelect').value;
+  const rows = document.querySelectorAll('#vbLinesContainer .v-line-row');
+  rows.forEach(r => {
+    const sel = r.querySelector('.vb-item-sel');
+    const searchInp = r.querySelector('.vb-item-search');
+    if (!sel) return;
+    const prevVal = sel.value;
+    sel.innerHTML = buildVoucherItemOptionsHtml(dept, prevVal, searchInp ? searchInp.value : '');
+    if (prevVal) sel.value = prevVal;
+  });
 }
 
 function submitNewItem() {
@@ -5114,13 +6552,61 @@ function submitNewItem() {
   const deptItems = items.filter(x => x.dept === dept);
   const nextSeq = deptItems.length + 1;
   const uid = `${dept.toUpperCase()}-${Date.now()}`;
+  const hasImg = Boolean(pendingNewItemImage.changed && pendingNewItemImage.dataUrl);
+  const imgTs = hasImg ? Date.now() : 0;
+  const imgDataToSave = hasImg ? pendingNewItemImage.dataUrl : '';
 
-  items.push({ uid, seq: nextSeq, dept, name, category: cat, unit, color: colorVal, qty, price, notes: '' });
+  items.push({ uid, seq: nextSeq, dept, name, category: cat, unit, color: colorVal, qty, price, notes: '', hasImage: hasImg, imgUpdatedAt: imgTs });
+  const wasFromVoucher = openedAddFromVoucher;
+  const targetRowRef = voucherAddTargetRow;
+
   saveAll(true);
-  closeModals();
+  if (hasImg && imgDataToSave) {
+    MediaStore.saveItemImage(uid, imgDataToSave, imgTs);
+  }
+
+  resetNewItemImageUI();
   populateFilterCategories();
   renderColorFilters();
   renderTable();
+
+  if (wasFromVoucher && document.getElementById('voucherBuilderModal').classList.contains('open')) {
+    closeAddModal();
+    const vDept = document.getElementById('vbDeptSelect').value;
+    if (dept === vDept) {
+      if (targetRowRef && document.body.contains(targetRowRef)) {
+        const sInp = targetRowRef.querySelector('.vb-item-search');
+        if (sInp) sInp.value = '';
+        refreshVoucherLineDropdownsPreservingSelection();
+        const sel = targetRowRef.querySelector('.vb-item-sel');
+        if (sel) {
+          sel.value = uid;
+          onVoucherItemSelect(sel);
+        }
+      } else {
+        refreshVoucherLineDropdownsPreservingSelection();
+        const rows = document.querySelectorAll('#vbLinesContainer .v-line-row');
+        const emptyRow = Array.from(rows).find(r => !(r.querySelector('.vb-item-sel')?.value));
+        if (emptyRow) {
+          const sInp = emptyRow.querySelector('.vb-item-search');
+          if (sInp) sInp.value = '';
+          const sel = emptyRow.querySelector('.vb-item-sel');
+          sel.innerHTML = buildVoucherItemOptionsHtml(vDept, uid, '');
+          sel.value = uid;
+          onVoucherItemSelect(sel);
+        } else {
+          addVoucherLine(uid, 1, price > 0 ? price : null);
+        }
+      }
+      recalcVoucherTotals();
+      showToast(`✅ تمت إضافة "${name}" وإدراجها تلقائياً في الوصل.`, 'ok');
+    } else {
+      showToast(`✅ تمت إضافة "${name}" إلى قسم ${DEPT_META[dept].short} بنجاح.`, 'ok');
+    }
+  } else {
+    closeModals();
+    showToast(`✅ تمت إضافة المادة "${name}" بنجاح.`, 'ok');
+  }
 }
 
 function openEditModal(uid) {
@@ -5143,6 +6629,33 @@ function openEditModal(uid) {
   document.getElementById('editUnitCustomBox').classList.remove('visible');
   document.getElementById('editColorCustomBox').classList.remove('visible');
   updateColorPreviewFromSelect('editItemColor', 'editColorPreview');
+
+  pendingEditItemImage = { dataUrl: '', size: 0, remove: false, changed: false };
+  const p = document.getElementById('editItemImgPreview');
+  const c = document.getElementById('editItemImgClearBtn');
+  const h = document.getElementById('editItemImgHint');
+  const inp = document.getElementById('editItemImgInput');
+  if (inp) inp.value = '';
+  if (it.hasImage) {
+    if (p) p.innerHTML = '⏳';
+    if (c) c.style.display = 'inline-flex';
+    if (h) h.textContent = 'جاري تحميل الصورة الحالية...';
+    MediaStore.getItemImage(it.uid, it.imgUpdatedAt || 0).then(url => {
+      if (document.getElementById('editItemUid').value !== it.uid || pendingEditItemImage.changed) return;
+      if (url && p) {
+        p.innerHTML = `<img src="${url}" alt="صورة المادة" onclick="openImageLightbox('${it.uid}')">`;
+        if (h) h.textContent = 'توجد صورة مرفقة — يمكنك تغييرها أو إزالتها.';
+      } else {
+        if (p) p.innerHTML = '🖼️';
+        if (h) h.textContent = 'تعذر تحميل الصورة حالياً.';
+      }
+    });
+  } else {
+    if (p) p.innerHTML = '🖼️';
+    if (c) c.style.display = 'none';
+    if (h) h.textContent = 'لا توجد صورة مرفقة حالياً.';
+  }
+
   document.getElementById('editModal').classList.add('open');
 }
 
@@ -5189,11 +6702,31 @@ function submitEditItem() {
   it.qty = Math.max(0, Number(document.getElementById('editItemQty').value) || 0);
   it.price = Math.max(0, Number(document.getElementById('editItemPrice').value) || 0);
 
+  let imgOp = null;
+  if (pendingEditItemImage.changed) {
+    if (pendingEditItemImage.remove) {
+      it.hasImage = false;
+      it.imgUpdatedAt = 0;
+      imgOp = { op: 'del' };
+    } else if (pendingEditItemImage.dataUrl) {
+      const ts = Date.now();
+      it.hasImage = true;
+      it.imgUpdatedAt = ts;
+      imgOp = { op: 'put', dataUrl: pendingEditItemImage.dataUrl, ts };
+    }
+  }
+
   saveAll(true);
-  closeModals();
+  if (imgOp) {
+    if (imgOp.op === 'put') MediaStore.saveItemImage(it.uid, imgOp.dataUrl, imgOp.ts);
+    else if (imgOp.op === 'del') MediaStore.deleteItemImage(it.uid);
+  }
+  pendingEditItemImage = { dataUrl: '', size: 0, remove: false, changed: false };
+  closeEditModal();
   populateFilterCategories();
   renderColorFilters();
   renderTable();
+  showToast('✅ تم حفظ تعديلات المادة بنجاح.', 'ok');
 }
 
 function deleteItem(uid) {
@@ -5201,6 +6734,7 @@ function deleteItem(uid) {
   if (!it) return;
   if (!canEditDept(it.dept)) return alert('ليس لديك صلاحية حذف مواد هذا القسم.');
   if (!confirm(`هل أنت متأكد من حذف المادة "${it.name}" نهائياً؟`)) return;
+  if (it.hasImage) MediaStore.deleteItemImage(it.uid);
   items = items.filter(x => x.uid !== uid);
   saveAll(true);
   renderColorFilters();
@@ -5208,15 +6742,19 @@ function deleteItem(uid) {
 }
 
 function zeroAllQuantities() {
-  const scopeLabel = activeDept === 'ALL' ? 'جميع الأقسام (186 صنف)' : `قسم ${DEPT_META[activeDept].short}`;
+  if (activeRole !== 'admin') {
+    return alert('⛔ عذراً، صلاحية تصفير الأعداد متاحة حصراً للإدارة العامة.');
+  }
+  const scopeLabel = activeDept === 'ALL' ? `جميع الأقسام (${items.length} صنف)` : `قسم ${DEPT_META[activeDept].short}`;
   if (!confirm(`تنبيه: سيتم تصفير العدد ليصبح (0) لجميع المواد في ${scopeLabel}.\nهل تريد المتابعة؟`)) return;
   for (const it of items) {
     if (activeDept === 'ALL' || it.dept === activeDept) {
-      if (canEditDept(it.dept)) it.qty = 0;
+      it.qty = 0;
     }
   }
   saveAll(true);
   renderTable();
+  showToast(`✅ تم تصفير أعداد ${scopeLabel} بنجاح.`, 'ok');
 }
 
 /* ================= BACKUP, SETTINGS & XLSX EXPORT ================= */
@@ -5225,13 +6763,14 @@ function openBackupModal() { document.getElementById('backupModal').classList.ad
 function exportFullBackup() {
   const backupData = {
     app: 'BadoorBaghdad_UnifiedWarehouse',
-    version: '4.0',
+    version: '5.0',
     exportedAt: new Date().toISOString(),
     settings,
     categoriesByDept,
     units,
     customColors,
-    savedParties,
+    savedSuppliers,
+    savedReceivers,
     savedPurchasers,
     items,
     vouchers,
@@ -5259,7 +6798,13 @@ function importFullBackup(event) {
       if (parsed.categoriesByDept) categoriesByDept = parsed.categoriesByDept;
       if (Array.isArray(parsed.units)) units = parsed.units;
       if (parsed.customColors) customColors = parsed.customColors;
-      if (Array.isArray(parsed.savedParties)) savedParties = parsed.savedParties;
+      const importedParties = deriveSuppliersAndReceivers(
+        Array.isArray(parsed.savedSuppliers) ? parsed.savedSuppliers : null,
+        Array.isArray(parsed.savedReceivers) ? parsed.savedReceivers : null,
+        vouchers
+      );
+      savedSuppliers = importedParties.supList;
+      savedReceivers = importedParties.recList;
       if (Array.isArray(parsed.savedPurchasers)) savedPurchasers = parsed.savedPurchasers;
       if (parsed.settings) {
         settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
@@ -5283,9 +6828,14 @@ function importFullBackup(event) {
 function resetOriginalData() {
   if (activeRole !== 'admin') return alert('إعادة ضبط المصنع متاحة للإدارة العامة فقط.');
   if (!confirm('هل تريد استعادة الأرصدة الأصلية للأقسام الثلاثة ومسح الوصولات؟')) return;
+  vouchers.forEach(v => { if (v.hasPdf) MediaStore.deleteVoucherPdf(v.id); });
+  items.forEach(it => { if (it.hasImage) MediaStore.deleteItemImage(it.uid); });
   items = structuredClone(INITIAL_ITEMS);
   vouchers = [];
   auditLogs = [];
+  savedSuppliers = [];
+  savedReceivers = [];
+  savedPurchasers = [];
   categoriesByDept = structuredClone(DEFAULT_CATEGORIES_BY_DEPT);
   units = structuredClone(DEFAULT_UNITS);
   customColors = {};
@@ -5348,7 +6898,15 @@ function saveSettings() {
 }
 
 function closeModals() {
+  if (document.getElementById('pdfPreviewModal')?.classList.contains('open')) {
+    closePdfPreviewModal();
+  }
   document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+  openedAddFromVoucher = false;
+  voucherAddTargetRow = null;
+  activeLightboxUid = null;
+  const hint = document.getElementById('newItemVoucherHint');
+  if (hint) hint.classList.remove('visible');
 }
 
 /* ================= PERFECTLY STYLED XLSX GENERATOR (PURE JS — EXCEL & MOBILE COMPATIBLE) ================= */
@@ -5832,9 +7390,11 @@ function generateIosAppIcon() {
 
 // Initialize
 generateIosAppIcon();
+applyPrintScaleSettings(printScalePct, printSpacePct);
 syncKeeperNamesToUI();
 refreshAllUI();
 startAutoSyncLoop();
+flushPendingMediaUploads();
 </script>
 </body>
 </html>
